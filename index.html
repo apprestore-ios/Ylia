@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Popova Teacher — Образовательный портал</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-dark: #090b10;
+            --glass-bg: rgba(22, 27, 38, 0.65);
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-highlight: rgba(99, 102, 241, 0.45);
+            --accent-primary: #6366f1;
+            --accent-secondary: #8b5cf6;
+            --accent-glow: rgba(99, 102, 241, 0.35);
+            --text-main: #f8fafc;
+            --text-muted: #94a3b8;
+            --success: #10b981;
+            --danger: #ef4444;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 2rem 1rem;
+        }
+
+        /* Фоновые светящиеся сферы */
+        .ambient-light {
+            position: fixed;
+            border-radius: 50%;
+            filter: blur(110px);
+            z-index: -1;
+            opacity: 0.45;
+            pointer-events: none;
+        }
+
+        .orb-1 {
+            width: 400px;
+            height: 400px;
+            background: var(--accent-primary);
+            top: -100px;
+            left: -100px;
+            animation: float 14s infinite alternate ease-in-out;
+        }
+
+        .orb-2 {
+            width: 350px;
+            height: 350px;
+            background: var(--accent-secondary);
+            bottom: -80px;
+            right: -80px;
+            animation: float 18s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(40px, 30px) scale(1.08); }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 900px;
+            z-index: 1;
+        }
+
+        /* Шапка сайта */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.75rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(99, 102, 241, 0.08);
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .brand-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 20px var(--accent-glow);
+            font-size: 1.5rem;
+        }
+
+        .brand-text h1 {
+            font-size: 1.4rem;
+            font-weight: 700;
+            letter-spacing: -0.02em;
+            background: linear-gradient(90deg, #ffffff, #cbd5e1);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .brand-text p {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .badge {
+            padding: 0.4rem 0.9rem;
+            background: rgba(99, 102, 241, 0.12);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 999px;
+            font-size: 0.8rem;
+            color: #a5b4fc;
+            font-weight: 500;
+        }
+
+        /* Главные кнопки управления */
+        .nav-actions {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .action-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.75rem;
+            padding: 1.1rem 1.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text-main);
+            background: var(--glass-bg);
+            backdrop-filter: blur(16px);
+            border: 1px solid var(--glass-border);
+            border-radius: 18px;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-btn svg {
+            width: 22px;
+            height: 22px;
+            transition: transform 0.25s ease;
+        }
+
+        .action-btn:hover {
+            border-color: var(--glass-highlight);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3), 0 0 20px var(--accent-glow);
+        }
+
+        .action-btn:hover svg {
+            transform: scale(1.1);
+        }
+
+        .action-btn.active {
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(139, 92, 246, 0.25));
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 25px var(--accent-glow);
+        }
+
+        /* Контейнер секций */
+        .panel {
+            display: none;
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 24px;
+            padding: 2rem;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        .panel.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .panel-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .panel-title {
+            font-size: 1.2rem;
+            font-weight: 600;
+        }
+
+        /* Зона загрузки файлов */
+        .upload-zone {
+            border: 2px dashed rgba(99, 102, 241, 0.4);
+            border-radius: 20px;
+            padding: 3rem 1.5rem;
+            text-align: center;
+            background: rgba(15, 23, 42, 0.4);
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .upload-zone:hover, .upload-zone.dragover {
+            border-color: var(--accent-primary);
+            background: rgba(99, 102, 241, 0.08);
+            box-shadow: inset 0 0 30px rgba(99, 102, 241, 0.12);
+        }
+
+        .upload-icon-wrap {
+            width: 64px;
+            height: 64px;
+            border-radius: 20px;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1.2rem;
+            color: #818cf8;
+        }
+
+        .upload-zone h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .upload-zone p {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        .select-file-btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: #fff;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            box-shadow: 0 4px 15px var(--accent-glow);
+            transition: opacity 0.2s ease;
+        }
+
+        .select-file-btn:hover {
+            opacity: 0.92;
+        }
+
+        #fileInput {
+            display: none;
+        }
+
+        /* Поиск и список документов */
+        .search-box {
+            position: relative;
+            width: 260px;
+            max-width: 100%;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.65rem 1rem 0.65rem 2.4rem;
+            background: rgba(15, 23, 42, 0.6);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            color: var(--text-main);
+            font-size: 0.9rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .search-box svg {
+            position: absolute;
+            left: 0.8rem;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 16px;
+            height: 16px;
+            color: var(--text-muted);
+        }
+
+        .doc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .doc-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem 1.25rem;
+            background: rgba(15, 23, 42, 0.55);
+            border: 1px solid var(--glass-border);
+            border-radius: 16px;
+            transition: all 0.2s ease;
+            gap: 1rem;
+        }
+
+        .doc-item:hover {
+            border-color: rgba(99, 102, 241, 0.35);
+            background: rgba(30, 41, 59, 0.6);
+            transform: translateX(4px);
+        }
+
+        .doc-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            min-width: 0;
+        }
+
+        .doc-ext {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: rgba(99, 102, 241, 0.15);
+            border: 1px solid rgba(99, 102, 241, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 0.75rem;
+            color: #a5b4fc;
+            flex-shrink: 0;
+            text-transform: uppercase;
+        }
+
+        .doc-details {
+            min-width: 0;
+        }
+
+        .doc-name {
+            font-weight: 500;
+            font-size: 0.95rem;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            margin-bottom: 0.2rem;
+        }
+
+        .doc-meta {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+        }
+
+        .doc-actions {
+            display: flex;
+            gap: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .icon-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 10px;
+            border: 1px solid var(--glass-border);
+            background: rgba(255, 255, 255, 0.04);
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+
+        .icon-btn:hover {
+            background: var(--accent-primary);
+            border-color: var(--accent-primary);
+        }
+
+        .icon-btn.delete:hover {
+            background: var(--danger);
+            border-color: var(--danger);
+        }
+
+        /* Уведомление */
+        .toast {
+            position: fixed;
+            bottom: 24px;
+            right: 24px;
+            padding: 0.9rem 1.25rem;
+            background: rgba(16, 185, 129, 0.15);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            color: #a7f3d0;
+            border-radius: 14px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s ease;
+            z-index: 100;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2.5rem 1rem;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        @media (max-width: 600px) {
+            .panel { padding: 1.25rem; }
+            .search-box { width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="ambient-light orb-1"></div>
+    <div class="ambient-light orb-2"></div>
+
+    <div class="container">
+        <!-- Шапка -->
+        <header>
+            <div class="brand">
+                <div class="brand-icon">🎓</div>
+                <div class="brand-text">
+                    <h1>Popova Teacher</h1>
+                    <p>Образовательное пространство и материалы</p>
+                </div>
+            </div>
+            <span class="badge" id="docCounter">Документов: 4</span>
+        </header>
+
+        <!-- Кнопки навигации -->
+        <div class="nav-actions">
+            <button class="action-btn active" id="btnShowDocs" onclick="switchTab('docs')">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                </svg>
+                Список документов
+            </button>
+
+            <button class="action-btn" id="btnShowUpload" onclick="switchTab('upload')">
+                <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path>
+                </svg>
+                Загрузить файл
+            </button>
+        </div>
+
+        <!-- Панель: Список документов -->
+        <section class="panel active" id="panelDocs">
+            <div class="panel-header">
+                <h2 class="panel-title">Учебные материалы</h2>
+                <div class="search-box">
+                    <svg fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"></path>
+                    </svg>
+                    <input type="text" id="searchInput" placeholder="Поиск по названию..." oninput="renderDocs()">
+                </div>
+            </div>
+
+            <div class="doc-list" id="docList"></div>
+        </section>
+
+        <!-- Панель: Загрузка файла -->
+        <section class="panel" id="panelUpload">
+            <div class="panel-header">
+                <h2 class="panel-title">Добавление нового материала</h2>
+            </div>
+
+            <div class="upload-zone" id="dropZone" onclick="document.getElementById('fileInput').click()">
+                <div class="upload-icon-wrap">
+                    <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                    </svg>
+                </div>
+                <h3>Перетащите файлы сюда или нажмите для выбора</h3>
+                <p>Поддерживаются PDF, DOCX, PPTX, изображения и архивы</p>
+                <span class="select-file-btn">Выбрать файл с компьютера</span>
+                <input type="file" id="fileInput" multiple onchange="handleFiles(this.files)">
+            </div>
+        </section>
+    </div>
+
+    <div class="toast" id="toast">Файл успешно добавлен в список!</div>
+
+    <script>
+        // Стартовый набор демонстрационных материалов
+        let documents = [
+            { id: 1, name: "Карточки по математике (Таблица умножения).pdf", size: "1.4 МБ", date: "Сегодня", ext: "PDF", url: "#" },
+            { id: 2, name: "Подготовка к ВПР — Проверочная работа.docx", size: "840 КБ", date: "Вчера", ext: "DOCX", url: "#" },
+            { id: 3, name: "Литературное чтение — Сказки А.С. Пушкина.pptx", size: "4.2 МБ", date: "10 нояб.", ext: "PPTX", url: "#" },
+            { id: 4, name: "Расписание уроков и классных часов.xlsx", size: "320 КБ", date: "08 нояб.", ext: "XLSX", url: "#" }
+        ];
+
+        function switchTab(tab) {
+            const btnDocs = document.getElementById('btnShowDocs');
+            const btnUpload = document.getElementById('btnShowUpload');
+            const panelDocs = document.getElementById('panelDocs');
+            const panelUpload = document.getElementById('panelUpload');
+
+            if (tab === 'docs') {
+                btnDocs.classList.add('active');
+                btnUpload.classList.remove('active');
+                panelDocs.classList.add('active');
+                panelUpload.classList.remove('active');
+            } else {
+                btnUpload.classList.add('active');
+                btnDocs.classList.remove('active');
+                panelUpload.classList.add('active');
+                panelDocs.classList.remove('active');
+            }
+        }
+
+        function formatBytes(bytes) {
+            if (bytes === 0) return '0 Б';
+            const k = 1024;
+            const sizes = ['Б', 'КБ', 'МБ', 'ГБ'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + ' ' + sizes[i];
+        }
+
+        function handleFiles(files) {
+            if (!files.length) return;
+            Array.from(files).forEach(file => {
+                const ext = file.name.split('.').pop().slice(0, 4).toUpperCase() || 'FILE';
+                const objectUrl = URL.createObjectURL(file);
+                documents.unshift({
+                    id: Date.now() + Math.random(),
+                    name: file.name,
+                    size: formatBytes(file.size),
+                    date: "Только что",
+                    ext: ext,
+                    url: objectUrl
+                });
+            });
+
+            renderDocs();
+            showToast(`Добавлено файлов: ${files.length}`);
+            switchTab('docs');
+            document.getElementById('fileInput').value = '';
+        }
+
+        function deleteDoc(id) {
+            documents = documents.filter(doc => doc.id !== id);
+            renderDocs();
+        }
+
+        function renderDocs() {
+            const listEl = document.getElementById('docList');
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = documents.filter(d => d.name.toLowerCase().includes(query));
+
+            document.getElementById('docCounter').textContent = `Документов: ${documents.length}`;
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="empty-state">Документы не найдены</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(doc => `
+                <div class="doc-item">
+                    <div class="doc-info">
+                        <div class="doc-ext">${doc.ext}</div>
+                        <div class="doc-details">
+                            <div class="doc-name" title="${doc.name}">${doc.name}</div>
+                            <div class="doc-meta">${doc.size} • ${doc.date}</div>
+                        </div>
+                    </div>
+                    <div class="doc-actions">
+                        <a href="${doc.url}" download="${doc.name}" class="icon-btn" title="Скачать">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path>
+                            </svg>
+                        </a>
+                        <button class="icon-btn delete" onclick="deleteDoc(${doc.id})" title="Удалить">
+                            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
+                            </svg>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            toast.textContent = msg;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 3000);
+        }
+
+        // Поддержка Drag & Drop
+        const dropZone = document.getElementById('dropZone');
+        ['dragenter', 'dragover'].forEach(evt => {
+            dropZone.addEventListener(evt, e => {
+                e.preventDefault();
+                dropZone.classList.add('dragover');
+            });
+        });
+        ['dragleave', 'drop'].forEach(evt => {
+            dropZone.addEventListener(evt, e => {
+                e.preventDefault();
+                dropZone.classList.remove('dragover');
+            });
+        });
+        dropZone.addEventListener('drop', e => {
+            handleFiles(e.dataTransfer.files);
+        });
+
+        // Первичная отрисовка
+        renderDocs();
+    </script>
+</body>
+</html>
