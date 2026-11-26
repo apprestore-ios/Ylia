@@ -544,7 +544,7 @@
 .app-grid-btn.soon{opacity:.55}
 #guideApp,#welcomeApp{justify-content:flex-start}
 #welcomeApp{max-height:none;overflow:visible;touch-action:auto;margin-bottom:0}
-.wl-bar{margin-top:8px}
+.wl-bar{margin-top:auto} #welcomeApp .promo{margin-bottom:8px}
 .promo{display:flex;align-items:center;gap:10px;width:100%;flex-shrink:0;padding:12px;margin-bottom:12px;border-radius:18px;text-decoration:none;color:var(--text);text-align:left;background:linear-gradient(135deg,rgba(37,99,235,.38),rgba(124,58,237,.28));border:1.5px solid rgba(96,165,250,.55);box-shadow:0 0 22px -6px #3b82f6}
 .promo:active{transform:scale(.98)}
 .promo img{width:44px;height:44px;border-radius:12px;flex-shrink:0}
@@ -559,6 +559,25 @@
 .info-head{display:flex;align-items:center;gap:12px} .info-head .app-grid-icon{width:54px;height:54px;font-size:28px}
 .info-head h2{flex:1;font-size:18px;margin:0}
 #info .step-card{margin:0;flex-shrink:0} #info .legal-section-card{flex-shrink:0} #info .btn{flex-shrink:0}
+.cmd-icon{color:#fff;background:linear-gradient(145deg,#818cf8,#4f46e5)}
+.cmd-icon[data-cat=system]{background:linear-gradient(145deg,#4ade80,#15803d)}
+.cmd-icon[data-cat=focus]{background:linear-gradient(145deg,#c4b5fd,#7c3aed)}
+.cmd-icon[data-cat=media]{background:linear-gradient(145deg,#60a5fa,#2563eb)}
+.cmd-icon[data-cat=other]{background:linear-gradient(145deg,#fbbf24,#d97706)}
+.cmd-icon .sf-icon{font-size:25px;stroke-width:1.9}
+.ticker-item.cmd-icon .sf-icon{font-size:55%} .ticker-item .sf-icon{width:55%;height:55%} .ticker-item.cmd-icon .sf-icon{font-size:inherit}
+.info-head .cmd-icon .sf-icon{font-size:30px}
+.home-extra{width:100%;display:flex;flex-direction:column;gap:10px;flex-shrink:0;margin:4px 0 8px}
+.day-card,.cat-tile{font-family:inherit;color:var(--text);cursor:pointer;text-align:left}
+.day-card{display:flex;flex-direction:column;gap:10px;width:100%;padding:14px;border-radius:20px;border:2px solid transparent;background:linear-gradient(#111a2e,#111a2e) padding-box,linear-gradient(90deg,#38bdf8,#8b5cf6,#ec4899,#38bdf8) border-box;background-size:100% 100%,300% 100%;animation:glow 6s linear infinite;box-shadow:0 0 26px -8px #8b5cf6}
+@keyframes glow{from{background-position:0 0,0 0}to{background-position:0 0,300% 0}}
+.day-label{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:#c4b5fd}
+.day-row{display:flex;align-items:center;gap:12px} .day-row b{flex:1;font-size:16px}
+.cat-tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.cat-tile{display:flex;align-items:center;gap:10px;padding:10px;border-radius:18px;background:var(--card-bg);border:var(--card-border);min-width:0}
+.cat-tile .app-grid-icon{width:40px;height:40px} .cat-tile b{display:block;font-size:13.5px} .cat-tile small{font-size:11px;color:var(--muted)}
+.cat-tile:active,.day-card:active{transform:scale(.97)}
+@media (prefers-reduced-motion:reduce){.day-card{animation:none}}
 .toast{position:fixed;left:50%;bottom:max(20px,env(safe-area-inset-bottom));transform:translateX(-50%);width:calc(100% - 32px);max-width:398px;padding:13px 16px;border-radius:16px;background:rgba(17,24,39,.96);border:1px solid rgba(255,255,255,.14);font-size:13px;text-align:center;z-index:1100;opacity:0;pointer-events:none;transition:opacity .25s}
 .toast.visible{opacity:1}
 </style>
@@ -583,7 +602,7 @@
 <symbol id="i-other" viewBox="0 0 24 24"><circle cx="5.5" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/><circle cx="18.5" cy="12" r="1.6" fill="currentColor" stroke="none"/></symbol>
 <symbol id="i-card" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2.5"/><path d="M2 10h20"/></symbol>
 <symbol id="i-check" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.5l2.7 2.7L16 9.8"/></symbol>
-</defs></svg>
+<symbol id="i-c-battery" viewBox="0 0 24 24"><rect x="2" y="7" width="17" height="10" rx="2.5"/><path d="M22 11v2M6 10.5v3M9.5 10.5v3"/></symbol><symbol id="i-c-charge" viewBox="0 0 24 24"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></symbol><symbol id="i-c-wifioff" viewBox="0 0 24 24"><path d="M3 3l18 18M2 8.5a15 15 0 0 1 4.5-2.8M10.5 4.6A15 15 0 0 1 22 8.5M5.5 12.2a10 10 0 0 1 4-2.2M15 10.500a10 10 0 0 1 3.5 1.7M9 16a5 5 0 0 1 6 0M12 20h.01"/></symbol><symbol id="i-c-drop" viewBox="0 0 24 24"><path d="M12 3s7 7.2 7 11.500a7 7 0 0 1-14 0C5 10.200 12 3 12 3zM9 15a3 3 0 0 0 3 3"/></symbol><symbol id="i-c-belloff" viewBox="0 0 24 24"><path d="M3 3l18 18M8 4.8A6 6 0 0 1 18 9c0 3 .6 5 1.4 6.2M6.2 8.2L6 9c0 5-2 8-2 8h13M10 21h4"/></symbol><symbol id="i-c-pin" viewBox="0 0 24 24"><path d="M12 22s7-6.6 7-12.500a7 7 0 0 0-14 0C5 15.400 12 22 12 22z"/><circle cx="12" cy="9.5" r="2.5"/></symbol><symbol id="i-c-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="M21 16l-5-5-9 9"/></symbol><symbol id="i-c-gif" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M10 8.500l6 3.500-6 3.500z"/></symbol><symbol id="i-c-calendar" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M8 15h3"/></symbol><symbol id="i-c-phone" viewBox="0 0 24 24"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 5h4M10.500 19h3"/></symbol><symbol id="i-c-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4h6v3M6 7l1 13a1.500 1.500 0 0 0 1.500 1.400h7A1.500 1.500 0 0 0 17 20l1-13M10 11v6M14 11v6"/></symbol><symbol id="i-c-wifi" viewBox="0 0 24 24"><path d="M2 8.500a15 15 0 0 1 20 0M5.500 12.200a10 10 0 0 1 13 0M9 16a5 5 0 0 1 6 0M12 20h.01"/></symbol><symbol id="i-c-voice" viewBox="0 0 24 24"><path d="M4 10v4h4l5 4V6l-5 4zM16.500 9a4 4 0 0 1 0 6M19 6.500a8 8 0 0 1 0 11"/></symbol><symbol id="i-c-scroll" viewBox="0 0 24 24"><path d="M12 3v18M7 8l5-5 5 5M7 16l5 5 5-5"/></symbol><symbol id="i-c-zip" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2.5"/><path d="M10 3v2h2v2h-2v2h2v2h-2"/><rect x="9" y="13" width="4" height="4" rx="1"/></symbol><symbol id="i-c-pdf" viewBox="0 0 24 24"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h4"/></symbol><symbol id="i-c-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-c-tick" viewBox="0 0 24 24"><path d="M5 12.500l4.500 4.500L19 7.500"/></symbol></defs></svg>
 <div class="aurora-bg"></div>
 <header class="top-navbar">
  <div class="nav-brand"><img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIiB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiI+CjxkZWZzPjxsaW5lYXJHcmFkaWVudCBpZD0iYmciIHgxPSIwIiB5MT0iMCIgeDI9IjEiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAiIHN0b3AtY29sb3I9IiMzOGJkZjgiLz48c3RvcCBvZmZzZXQ9Ii41IiBzdG9wLWNvbG9yPSIjMjU2M2ViIi8+PHN0b3Agb2Zmc2V0PSIxIiBzdG9wLWNvbG9yPSIjNmQyOGQ5Ii8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CjxyZWN0IHdpZHRoPSI1MTIiIGhlaWdodD0iNTEyIiByeD0iMTE2IiBmaWxsPSJ1cmwoI2JnKSIvPgo8cGF0aCBkPSJNMzkwIDE4N0ExNTIgMTUyIDAgMSAwIDQwOCAyNTYiIGZpbGw9Im5vbmUiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIzNCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIi8+CjxwYXRoIGQ9Ik00MTAgMTIwTDQwMCAyMDRMMzIyIDE3NVoiIGZpbGw9IiNmZmYiIHN0cm9rZT0iI2ZmZiIgc3Ryb2tlLXdpZHRoPSIxOCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPgo8cGF0aCBkPSJNMjgzIDE0NUwxODEgMjc3SDI0OEwyMjcgMzcxTDMzMyAyMzNIMjY0WiIgZmlsbD0iI2ZmZiIgc3Ryb2tlPSIjZmZmIiBzdHJva2Utd2lkdGg9IjE0IiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+Cjwvc3ZnPgo=" alt="Логотип AppRestore IOS Shortcuts" class="nav-logo"><span class="nav-title">AppRestore IOS<small>Shortcuts</small></span></div>
@@ -605,12 +624,10 @@
  <div class="hero-section"><div class="hero-title">Быстрые команды для <span>iPhone</span> в один клик</div></div>
  <div class="icon-ticker" aria-hidden="true"><div class="ticker-row"><div class="ticker-track" id="t1"></div></div><div class="ticker-row reverse"><div class="ticker-track" id="t2"></div></div></div>
  <button type="button" class="btn btn-primary welcome-cta" data-go="mainApp">Выбрать команду</button>
- <a class="promo" href="https://apprestore-ios.ru" target="_blank" rel="noopener"><img src="https://github.com/apprestore-ios/failes/releases/download/Логотипы/logo_site.png" alt="" onerror="this.remove()"><span class="promo-text"><small>Наш основной проект</small><b>AppRestore IOS</b><span>Каталог приложений для iPhone</span></span><span class="promo-btn">Открыть</span></a>
- <div class="wf-cards">
- <div class="wf-card" style="--ac:#60a5fa"><div class="wf-head"><span class="wf-ico c1"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-all"/></svg></span><div class="wf-num"><span class="cnt"></span></div></div><div class="wf-label">команд в каталоге</div></div>
- <div class="wf-card" style="--ac:#fbbf24"><div class="wf-head"><span class="wf-ico c2"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-fwd"/></svg></span><div class="wf-num">1 клик</div></div><div class="wf-label">чтобы открыть ссылку команды</div></div>
- <div class="wf-card" style="--ac:#a78bfa"><div class="wf-head"><span class="wf-ico c4"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-tips"/></svg></span><div class="wf-num">iPhone</div></div><div class="wf-label">приложение «Команды»</div></div>
- <div class="wf-card" style="--ac:#818cf8"><div class="wf-head"><span class="wf-ico c6"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-check"/></svg></span><div class="wf-num">Просто</div></div><div class="wf-label">пошаговая инструкция</div></div>
+ <a class="promo" href="https://apprestore-ios.ru" target="_blank" rel="noopener"><img src="https://github.com/apprestore-ios/failes/releases/download/Логотипы/logo_site.png" alt="" onerror="this.remove()"><span class="promo-text"><b>Наш основной проект</b><span>Установка удалённых приложений на iPhone</span></span><span class="promo-btn">Открыть</span></a>
+ <div class="home-extra">
+  <button type="button" class="day-card" id="dayCard"><span class="day-label">Команда дня</span><span class="day-row"><span id="dayIcon"></span><b id="dayName"></b><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-fwd"/></svg></span></button>
+  <div class="cat-tiles" id="catTiles"></div>
  </div>
  <div class="wl-bar">
   <a href="https://t.me/apprestore_ios" target="_blank" rel="noopener" class="wl-item"><span class="wl-ico tg"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-tg"/></svg></span><span class="wl-text"><b>Мы в Telegram</b><small>наш канал</small></span></a>
@@ -620,7 +637,7 @@
 </div>
 
 <div class="container" id="mainApp">
- <a class="promo" href="https://apprestore-ios.ru" target="_blank" rel="noopener"><img src="https://github.com/apprestore-ios/failes/releases/download/Логотипы/logo_site.png" alt="" onerror="this.remove()"><span class="promo-text"><small>Наш основной проект</small><b>AppRestore IOS</b><span>Каталог приложений для iPhone</span></span><span class="promo-btn">Открыть</span></a>
+ <a class="promo" href="https://apprestore-ios.ru" target="_blank" rel="noopener"><img src="https://github.com/apprestore-ios/failes/releases/download/Логотипы/logo_site.png" alt="" onerror="this.remove()"><span class="promo-text"><b>Наш основной проект</b><span>Установка удалённых приложений на iPhone</span></span><span class="promo-btn">Открыть</span></a>
  <div class="top-row">
   <div class="apps-info"><div class="apps-info-icon"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-all"/></svg></div><div class="apps-info-text">Команд</div><span class="apps-info-num cnt"></span></div>
   <a class="reviews-link" href="https://t.me/apprestore_ios" target="_blank" rel="noopener"><div class="reviews-link-icon"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-tg"/></svg></div><div class="reviews-link-text">Наш канал</div></a>
@@ -629,7 +646,7 @@
   <span class="search-icon"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-search"/></svg></span>
   <input type="search" id="search" class="app-search" placeholder="Найти команду..." autocomplete="off">
   <button type="button" id="filterBtn" class="filter-btn" aria-label="Категории"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg><span class="filter-dot"></span></button>
-  <div class="cat-menu" id="catMenu"><button type="button" class="cat-item active" data-cat="all"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-all"/></svg><span class="cat-name">Все</span><span class="cat-check">&#10003;</span></button><button type="button" class="cat-item" data-cat="system"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-tips"/></svg><span class="cat-name">Система</span><span class="cat-check">&#10003;</span></button><button type="button" class="cat-item" data-cat="focus"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-policy"/></svg><span class="cat-name">Фокус</span><span class="cat-check">&#10003;</span></button><button type="button" class="cat-item" data-cat="media"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-social"/></svg><span class="cat-name">Медиа</span><span class="cat-check">&#10003;</span></button><button type="button" class="cat-item" data-cat="other"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-other"/></svg><span class="cat-name">Другие</span><span class="cat-check">&#10003;</span></button></div>
+  <div class="cat-menu" id="catMenu"><button type="button" class="cat-item active" data-cat="all"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-all"/></svg><span class="cat-name">Все</span><span class="cat-check"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-c-tick"/></svg></span></button><button type="button" class="cat-item" data-cat="system"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-tips"/></svg><span class="cat-name">Система</span><span class="cat-check"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-c-tick"/></svg></span></button><button type="button" class="cat-item" data-cat="focus"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-policy"/></svg><span class="cat-name">Фокус</span><span class="cat-check"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-c-tick"/></svg></span></button><button type="button" class="cat-item" data-cat="media"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-social"/></svg><span class="cat-name">Медиа</span><span class="cat-check"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-c-tick"/></svg></span></button><button type="button" class="cat-item" data-cat="other"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-other"/></svg><span class="cat-name">Другие</span><span class="cat-check"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-c-tick"/></svg></span></button></div>
  </div>
  <div id="empty" style="display:none;text-align:center;color:var(--muted);font-size:13px;padding:30px">Ничего не найдено</div>
  <div class="apps-grid-container" id="list"></div>
@@ -637,7 +654,7 @@
 
 <div class="container" id="guideApp"><div class="auth-box"><div class="auth-title">Как добавить команду</div><div><div class="step-card"><div class="step-icon">1</div><div class="step-text">Найдите нужную команду в каталоге.</div></div><div class="step-card"><div class="step-icon">2</div><div class="step-text">Нажмите <b>«Добавить»</b>. Откроется приложение <b>«Команды»</b>.</div></div><div class="step-card"><div class="step-icon">3</div><div class="step-text">Подтвердите добавление команды на экране iPhone.</div></div><div class="step-card"><div class="step-icon">4</div><div class="step-text">Запустите команду в приложении «Команды». При первом запуске она может запросить разрешения.</div></div></div><button type="button" class="btn btn-primary" data-go="mainApp">Перейти в каталог</button></div></div>
 <div class="menu-modal" id="info"><div class="menu-sheet" role="dialog" aria-modal="true" aria-labelledby="iName">
- <div class="info-head"><div class="app-grid-icon cmd-icon" id="iIcon"></div><h2 id="iName"></h2><button type="button" class="back-btn visible" id="iClose" aria-label="Закрыть">&times;</button></div>
+ <div class="info-head"><div class="app-grid-icon cmd-icon" id="iIcon"></div><h2 id="iName"></h2><button type="button" class="back-btn visible" id="iClose" aria-label="Закрыть"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-c-close"/></svg></button></div>
  <div class="legal-section-card"><div class="legal-section-title">Что делает</div><p class="legal-text" id="iAbout"></p></div>
  <div class="legal-section-title" style="margin:0">Инструкция</div>
  <div id="iSteps" style="display:flex;flex-direction:column;gap:8px"></div>
@@ -652,47 +669,47 @@
    Пока link пустой, на кнопке написано «Скоро».
    category: system, focus, media, other.  isNew: true — значок NEW. */
 const COMMANDS = [
-  { name: "Экономия заряда", desc: "Энергосбережение при низком заряде", icon: "🔋", category: "system", link: "https://www.icloud.com/shortcuts/e778bdeb3d3246ddbfe7041a87be7bef" },
-  { name: "Ускорить зарядку", desc: "Отключает лишнее на время зарядки", icon: "⚡", category: "system", link: "https://www.icloud.com/shortcuts/c28ccbf61e974c4598a2d4c0664d572e" },
-  { name: "Отключить Wi-Fi", desc: "Полностью выключает Wi-Fi", icon: "📴", category: "system", link: "https://www.icloud.com/shortcuts/1ba39a26bada447b90d1325fa20d8eb7" },
-  { name: "Очистка динамика", desc: "Water Eject: выталкивает воду звуком", icon: "💧", category: "system", link: "https://www.icloud.com/shortcuts/8632a30b2b814c4c914983351bb8a856" },
-  { name: "Таймер «Не беспокоить»", desc: "Тишина на заданное время", icon: "🔕", category: "focus", link: "https://www.icloud.com/shortcuts/d71d1af521374c9f9ce47763c07a3d38" },
-  { name: "Напоминание по месту", desc: "Уведомит дома или на работе", icon: "📍", category: "focus", link: "https://www.icloud.com/shortcuts/ab75d5cd3a1248c793ae395f9be08eeb" },
-  { name: "HEIC в JPEG", desc: "Конвертер фото", icon: "🖼️", category: "media", link: "https://www.icloud.com/shortcuts/9ae760f82d9441e580430b1952efbcb0" },
-  { name: "Live Photo в GIF", desc: "Гифка из живого фото", icon: "🎞️", category: "media", link: "https://www.icloud.com/shortcuts/2a1c09c506f74fadb0ff2e2c08d2619f" },
-  { name: "Этот день", desc: "Фото этой даты за прошлые годы", icon: "📅", category: "media", link: "https://www.icloud.com/shortcuts/a8f8723ab5fc43e7a4eed4175a44f2f7" },
-  { name: "Рамка для скриншота", desc: "Apple Frames", icon: "📱", category: "media", link: "https://www.icloud.com/shortcuts/2207ada3fc3a4fd196d440200e09047b" },
-  { name: "Удалить скриншоты", desc: "Проверьте выбор перед удалением", icon: "🗑️", category: "media", link: "https://www.icloud.com/shortcuts/b4806eb0238a45a2bbd8ee56abd4e4d7" },
-  { name: "Раздать Wi-Fi", desc: "QR-код для гостей", icon: "📶", category: "other", link: "https://www.icloud.com/shortcuts/e085f9472e754b0da253050fa101dfff" },
-  { name: "Текст в голос", desc: "Озвучивает текст голосом Siri", icon: "🗣️", category: "other", link: "https://www.icloud.com/shortcuts/3538759025a74902b6c5e965911650db" },
-  { name: "Автопрокрутка", desc: "Листает страницы в Safari", icon: "📜", category: "other", link: "https://www.icloud.com/shortcuts/46c6bc5b708240eaaa5b3493db149aa9" },
-  { name: "Архив и отправка", desc: "Создаёт ZIP", icon: "🗜️", category: "other", link: "https://www.icloud.com/shortcuts/242fe161b11648c48b78460c1d9d649c" },
-  { name: "Текст из PDF", desc: "Копирует текст из документа", icon: "📄", category: "other", link: "https://www.icloud.com/shortcuts/5b9ab5a311094988a8e19dc8252d4505" }
+  {name: "Экономия заряда", desc: "Бережёт батарею при низком заряде", icon: "battery", category: "system", link: "https://www.icloud.com/shortcuts/e778bdeb3d3246ddbfe7041a87be7bef"},
+  {name: "Ускорить зарядку", desc: "Отключает лишнее во время зарядки", icon: "charge", category: "system", link: "https://www.icloud.com/shortcuts/c28ccbf61e974c4598a2d4c0664d572e"},
+  {name: "Время до полной зарядки", desc: "Сколько осталось до 100%", icon: "charge", category: "system", link: "https://www.icloud.com/shortcuts/ebe4cb7d25bf454e8e13bec2834c3582"},
+  {name: "Циклы аккумулятора", desc: "Оценка числа циклов зарядки", icon: "battery", category: "system", link: "https://www.icloud.com/shortcuts/07b0a306c6f140a589abfadd6faa7602"},
+  {name: "Отключить Wi-Fi", desc: "Полностью выключает Wi-Fi", icon: "wifioff", category: "system", link: "https://www.icloud.com/shortcuts/1ba39a26bada447b90d1325fa20d8eb7"},
+  {name: "Таймер «Не беспокоить»", desc: "Тишина на заданное время", icon: "belloff", category: "focus", link: "https://www.icloud.com/shortcuts/d71d1af521374c9f9ce47763c07a3d38"},
+  {name: "Напоминание по месту", desc: "Напомнит дома или на работе", icon: "pin", category: "focus", link: "https://www.icloud.com/shortcuts/ab75d5cd3a1248c793ae395f9be08eeb"},
+  {name: "Несколько будильников", desc: "Три будильника за один запуск", icon: "calendar", category: "focus", link: "https://www.icloud.com/shortcuts/4f102a8bd61142dcb234d08830e3a876"},
+  {name: "Автоповорот экрана", desc: "Поворот в выбранных приложениях", icon: "phone", category: "system", link: "https://www.icloud.com/shortcuts/9972e1b120be4288836acce6e3353344"},
+  {name: "Удалить скриншоты", desc: "Быстрая очистка снимков экрана", icon: "trash", category: "media", link: "https://www.icloud.com/shortcuts/b4806eb0238a45a2bbd8ee56abd4e4d7"},
+  {name: "Смена обоев", desc: "Вручную или по расписанию", icon: "image", category: "media", link: "https://www.icloud.com/shortcuts/8b45fa85e4a5455baa6f1c77bf126972"},
+  {name: "Текст в голос", desc: "Озвучивает текст голосом Siri", icon: "voice", category: "media", link: "https://www.icloud.com/shortcuts/3538759025a74902b6c5e965911650db"},
+  {name: "Быстрая заметка", desc: "Диктуйте, а iPhone запишет", icon: "pdf", category: "other", link: "https://www.icloud.com/shortcuts/5b60a4e0a96540a68ae3e4caa488113a"},
+  {name: "Завтра снег?", desc: "Предупредит о погоде на завтра", icon: "calendar", category: "other", link: "https://www.icloud.com/shortcuts/a1a00328b7304bcc97aeae4f2223da31"},
+  {name: "Маршрут в Яндекс Картах", desc: "Поездка к сохранённому месту", icon: "pin", category: "other", link: "https://www.icloud.com/shortcuts/14c8691f4dbf46ad99cefcc8d0cbbaad"},
+  {name: "Автопрокрутка", desc: "Сама листает страницы в Safari", icon: "scroll", category: "other", link: "https://www.icloud.com/shortcuts/46c6bc5b708240eaaa5b3493db149aa9"}
 ];
 
 /* Подробности: [что делает, [шаги запуска], на что обратить внимание] */
 const DETAILS = {
- "Экономия заряда": ["Включает энергосбережение, а при 5% заряда дополнительно убавляет яркость до нуля и отключает Bluetooth, Wi-Fi и сотовую связь.", ["Запустите команду.","Если нужно, измените в редакторе команды порог заряда и список отключаемых функций."], "Без сотовой связи и Wi-Fi вы можете пропустить звонки и сообщения."],
- "Ускорить зарядку": ["После подтверждения включает авиарежим и энергосбережение, выключает Wi-Fi и Bluetooth, приглушает экран.", ["Подключите iPhone к зарядке.","Запустите команду и подтвердите действие.","После зарядки выключите авиарежим и верните нужные настройки."], "Мощность зарядного устройства не меняется. В авиарежиме звонки не проходят."],
- "Отключить Wi-Fi": ["Полностью выключает Wi-Fi. Переключатель в Пункте управления лишь временно отключает от сети.", ["Запустите команду.","Чтобы снова пользоваться Wi-Fi, включите его в настройках."], "Интернет будет работать через сотовую сеть и может расходовать мобильный трафик."],
- "Очистка динамика": ["Проигрывает звук, который помогает вытолкнуть воду из динамика.", ["Отключите наушники.","Поверните iPhone динамиком вниз.","Запустите команду и следуйте подсказкам."], "Результат не гарантирован. Не подносите телефон к уху. Если звук не восстановился, обратитесь в сервис."],
- "Таймер «Не беспокоить»": ["Включает режим «Не беспокоить» на заданное время.", ["Запустите команду.","Выберите длительность, если появится запрос."], "Пока режим включён, вы можете пропустить уведомления и звонки."],
- "Напоминание по месту": ["Присылает напоминание, когда вы приходите по сохранённому адресу: домой или на работу.", ["Запустите команду.","Один раз укажите адрес и текст напоминания."], "Для работы может понадобиться доступ к геопозиции."],
- "HEIC в JPEG": ["Переводит фото HEIC/HEIF в более распространённый формат JPEG.", ["Запустите команду.","Выберите фото, когда появится запрос.","Сохраните результат."], "Проверьте полученный файл, прежде чем удалять оригинал."],
- "Live Photo в GIF": ["Делает GIF из Live Photo.", ["Запустите команду и выберите Live Photo.","Посмотрите результат.","Сохраните GIF в «Фото»."], "Команде понадобится доступ к фото."],
- "Этот день": ["Находит фото, снятые в сегодняшнюю дату в прошлые годы.", ["Запустите команду.","Разрешите доступ к фото и посмотрите подборку."], "Если снимков за эту дату нет, подборка может оказаться пустой."],
- "Рамка для скриншота": ["Помещает скриншот в рамку iPhone, iPad или Apple Watch.", ["Сделайте скриншот.","Запустите команду и выберите снимок, если появится запрос.","Сохраните результат."], "Новые модели устройств могут не поддерживаться."],
- "Удалить скриншоты": ["Удаляет скриншоты без открытия приложения «Фото». Можно настроить количество или брать только снимки за последние сутки.", ["Сначала откройте команду в редакторе и проверьте, какие снимки она выбирает.","Запустите команду.","Перед подтверждением проверьте список на удаление."], "Удаление затрагивает ваши снимки. Сохраните нужные заранее. Проверьте альбом «Недавно удалённые», если удалили лишнее."],
- "Раздать Wi-Fi": ["Создаёт QR-код, по которому гости подключаются к вашей сети без ввода пароля.", ["Запустите команду.","Введите данные сети, если появится запрос.","Покажите QR-код гостю: пусть наведёт на него камеру."], "QR-код даёт доступ к сети. Не публикуйте его."],
- "Текст в голос": ["Превращает введённый или скопированный текст в аудиофайл с голосом Siri.", ["Скопируйте текст или приготовьтесь ввести его.","Запустите команду.","Прослушайте, сохраните или отправьте аудио."], "Доступные голоса зависят от настроек iPhone."],
- "Автопрокрутка": ["Сама прокручивает длинную страницу в Safari с выбранной скоростью.", ["В настройках команд разрешите выполнение скриптов.","Откройте страницу в Safari и нажмите «Поделиться».","Выберите команду и скорость."], "Разрешайте скрипты только командам, действия которых вы проверили."],
- "Архив и отправка": ["Создаёт ZIP-архив и открывает отправку. Название архива можно изменить.", ["Запустите команду и выберите файлы, если появится запрос.","Укажите название архива.","Выберите, куда его отправить."], "Перед отправкой проверьте, что в архиве нет лишних файлов."],
- "Текст из PDF": ["Извлекает текст из PDF и копирует его в буфер обмена.", ["Запустите команду и выберите PDF, если появится запрос.","Вставьте текст в заметку или сообщение."], "Из PDF, состоящего из картинок, текст может не извлечься."]
+ "Экономия заряда": ["Включает обычное энергосбережение. При 5% заряда дополнительно убавляет яркость до нуля и отключает Bluetooth, Wi-Fi и сотовую связь.", ["Откройте приложение «Команды», найдите добавленную команду и нажмите на неё.", "Если появится запрос на доступ, прочитайте его и решите, разрешать ли действие.", "Чтобы изменить порог заряда или список отключаемых функций, откройте редактор команды.", "Когда зарядите iPhone, снова включите Wi-Fi, Bluetooth и сотовую связь и верните яркость."], "Без связи вы можете пропустить звонки и сообщения. Русский язык окон этой команды пока не подтверждён."],
+ "Ускорить зарядку": ["После подтверждения включает авиарежим и энергосбережение, выключает Wi-Fi и Bluetooth и приглушает экран.", ["Подключите iPhone к зарядному устройству.", "Запустите команду из приложения «Команды».", "Подтвердите действие, когда команда спросит об этом.", "После зарядки выключите авиарежим и верните нужные настройки."], "Мощность зарядки команда не увеличивает. В авиарежиме обычные звонки не проходят. Русский язык окон этой команды пока не подтверждён."],
+ "Время до полной зарядки": ["Показывает, сколько примерно осталось до полной зарядки подключённого iPhone.", ["Подключите iPhone к зарядке.", "Запустите команду.", "Посмотрите расчётное время на экране."], "Расчёт примерный: фактическое время зависит от зарядного устройства и использования телефона. Русский язык окон этой команды пока не подтверждён."],
+ "Циклы аккумулятора": ["Помогает оценить число циклов зарядки аккумулятора без компьютера.", ["Запустите команду.", "Выполните подсказки на экране: команда может попросить данные iPhone.", "Посмотрите результат."], "Это оценка, а не диагностика. Перед передачей любых данных проверьте действия команды. Русский язык окон этой команды пока не подтверждён."],
+ "Отключить Wi-Fi": ["Полностью выключает Wi-Fi. Переключатель в Пункте управления лишь временно отключает от сети.", ["Запустите команду.", "Проверьте в настройках, что Wi-Fi выключен.", "Когда сеть снова понадобится, включите Wi-Fi в настройках."], "Интернет по сотовой сети может расходовать мобильный трафик. Русский язык окон этой команды пока не подтверждён."],
+ "Таймер «Не беспокоить»": ["Включает режим «Не беспокоить» и выключает его через заданное время.", ["Запустите команду.", "Укажите длительность, если появится запрос.", "Убедитесь, что режим включился. Выключить его раньше можно в Пункте управления."], "Пока режим включён, можно пропустить уведомления и звонки. Русский язык окон этой команды пока не подтверждён."],
+ "Напоминание по месту": ["Присылает напоминание, когда вы приходите по сохранённому адресу: домой или на работу.", ["Запустите команду.", "Укажите адрес.", "Введите текст напоминания, например «Позвонить родным».", "Разрешите нужный доступ, если вы согласны с запросом."], "Для работы может понадобиться доступ к геопозиции. Русский язык окон этой команды пока не подтверждён."],
+ "Несколько будильников": ["Создаёт три будильника с интервалом в пять минут.", ["Запустите команду.", "Укажите время, если появится запрос.", "Откройте «Часы» и проверьте время всех трёх будильников."], "Не полагайтесь на команду, пока не проверите, что будильники созданы и включены. Русский язык окон этой команды пока не подтверждён."],
+ "Автоповорот экрана": ["Выключает блокировку ориентации в выбранных приложениях и играх.", ["Откройте команду в редакторе и посмотрите её действия.", "Для автоматического запуска перейдите в раздел «Автоматизация» и создайте автоматизацию для приложения.", "Выберите нужные приложения и эту команду.", "Откройте одно из них и проверьте поворот экрана."], "Названия пунктов зависят от версии iOS. Возможно, команду потребуется настроить под себя. Русский язык окон этой команды пока не подтверждён."],
+ "Удалить скриншоты": ["Удаляет скриншоты без открытия «Фото». Можно настроить количество или выбирать только снимки за последние сутки.", ["Сначала сохраните нужные скриншоты.", "Откройте редактор и проверьте, какие снимки выбирает команда.", "Запустите команду.", "Перед подтверждением проверьте список на удаление."], "Команда удаляет ваши снимки. Если удалили лишнее, проверьте альбом «Недавно удалённые». Русский язык окон этой команды пока не подтверждён."],
+ "Смена обоев": ["Меняет обои вручную или по расписанию.", ["Откройте команду в редакторе и укажите изображения, если это предусмотрено.", "Запустите команду вручную и проверьте результат.", "Для расписания создайте в разделе «Автоматизация» запуск по времени суток и выберите эту команду."], "На новой версии iOS может понадобиться дополнительная настройка. Русский язык окон этой команды пока не подтверждён."],
+ "Текст в голос": ["Превращает введённый или скопированный текст в аудиофайл с голосом Siri.", ["Скопируйте текст или подготовьте его для ввода.", "Запустите команду.", "Вставьте или введите текст, если появится запрос.", "Прослушайте, сохраните или отправьте аудио."], "Доступные голоса зависят от настроек iPhone. Русский язык окон этой команды пока не подтверждён."],
+ "Быстрая заметка": ["Записывает речь, переводит её в текст и создаёт запись в «Заметках».", ["Откройте редактор команды и найдите действие диктовки.", "В поле «Язык» выберите русский.", "Запустите команду и дайте нужные разрешения.", "Продиктуйте текст и нажмите кнопку остановки.", "Откройте «Заметки» и проверьте новую запись."], "Перепроверьте распознанный текст, особенно имена и цифры."],
+ "Завтра снег?": ["Проверяет прогноз на завтра для выбранного города и показывает уведомление, если выполняются заданные условия, например дождь или метель.", ["Откройте настройки команды и укажите город.", "Выберите погодные условия, о которых нужно предупреждать.", "Запустите команду вручную для проверки.", "Для ежедневной проверки создайте в разделе «Автоматизация» запуск по времени суток и выберите эту команду."], "Прогноз может измениться. Уведомление появляется только при совпадении с условиями."],
+ "Маршрут в Яндекс Картах": ["Запускает маршрут к сохранённым местам в Яндекс Картах или Навигаторе.", ["Установите Яндекс Карты или Яндекс Навигатор.", "Сохраните в приложении нужные места.", "Запустите команду и выберите место, если появится запрос.", "Проверьте маршрут перед поездкой."], "Настраивайте и запускайте маршрут до начала движения. Русский язык окон этой команды пока не подтверждён."],
+ "Автопрокрутка": ["Прокручивает длинную страницу в Safari с выбранной скоростью.", ["Разрешите выполнение скриптов в настройках приложения «Команды».", "Откройте нужную страницу в Safari.", "Нажмите «Поделиться» и выберите эту команду.", "Укажите скорость прокрутки."], "Разрешайте скрипты только после проверки действий команды. Русский язык окон этой команды пока не подтверждён."]
 };
-const COMMON = ["Нажмите синюю кнопку внизу этого окна: должно открыться приложение «Команды».","Проверьте действия команды и подтвердите добавление."];
+const COMMON = ["Нажмите синюю кнопку внизу этого окна: должно открыться приложение «Команды».","Просмотрите действия команды и, если всё устраивает, подтвердите добавление."];
 function openInfo(c) {
   const [about, steps, note] = DETAILS[c.name] || [c.desc, ["Запустите команду и следуйте подсказкам."], "Проверьте действия и разрешения команды."];
-  $("iIcon").textContent = c.icon; $("iName").textContent = c.name;
+  $("iIcon").replaceChildren(svg(c.icon)); $("iIcon").dataset.cat = c.category; $("iName").textContent = c.name;
   $("iAbout").textContent = about; $("iNote").textContent = note;
   $("iSteps").replaceChildren(...[...COMMON, ...steps].map((t, i) => {
     const row = el("div", "step-card"); row.append(el("div", "step-icon", String(i + 1)), el("div", "step-text", t)); return row;
@@ -706,6 +723,15 @@ const closeInfo = () => $("info").classList.remove("active");
 const $ = id => document.getElementById(id);
 let category = "all";
 function el(tag, cls, text) { const e = document.createElement(tag); e.className = cls; if (text) e.textContent = text; return e; }
+function svg(name) {
+  const ns = "http://www.w3.org/2000/svg", s = document.createElementNS(ns, "svg"), u = document.createElementNS(ns, "use");
+  s.setAttribute("class", "sf-icon"); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true");
+  u.setAttribute("href", "#i-c-" + name); s.append(u); return s;
+}
+function iconBox(cls, name) {
+  const box = el("div", cls); box.append(svg(name));
+  box.dataset.cat = (COMMANDS.find(c => c.icon === name) || {}).category || "other"; return box;
+}
 function toast(text) { const t = $("toast"); t.textContent = text; t.classList.add("visible"); clearTimeout(toast.id); toast.id = setTimeout(() => t.classList.remove("visible"), 2600); }
 const validLink = l => /^(https:\/\/(www\.)?icloud\.com\/shortcuts\/|shortcuts:\/\/)/i.test(l);
 
@@ -718,13 +744,13 @@ function render() {
     if (c.isNew) card.append(el("span", "app-new-badge visible", "NEW"));
     const top = el("div", ""); top.style.cssText = "display:flex;gap:9px;flex:1";
     const info = el("div", ""); info.style.cssText = "min-width:0;text-align:left";
-    info.append(el("div", "app-grid-name", c.name), el("div", "app-grid-version", c.desc));
-    top.append(el("div", "app-grid-icon cmd-icon", c.icon), info);
+    info.append(el("div", "app-grid-name", c.name)); top.style.alignItems = "center";
+    top.append(iconBox("app-grid-icon cmd-icon", c.icon), info);
     const ok = validLink(c.link);
     const btn = el(ok ? "a" : "button", "app-grid-btn" + (ok ? "" : " soon"), ok ? "Добавить" : "Скоро");
     if (ok) { btn.href = c.link; btn.style.cssText = "display:flex;align-items:center;justify-content:center;text-decoration:none"; }
     else { btn.type = "button"; btn.onclick = () => toast("Ссылка на эту команду скоро появится"); }
-    const more = el("button", "more", "Подробнее ›"); more.type = "button";
+    const more = el("button", "more", "Подробнее "); more.type = "button"; more.append(svg("tick")); more.lastChild.firstChild.setAttribute("href", "#i-fwd");
     card.onclick = e => { if (!e.target.closest(".app-grid-btn")) openInfo(c); };
     card.append(top, more, btn); return card;
   }));
@@ -753,9 +779,27 @@ document.addEventListener("keydown", e => { if (e.key === "Escape") closeInfo();
 document.querySelectorAll(".cnt").forEach(n => n.textContent = COMMANDS.length);
 ["t1", "t2"].forEach((id, i) => {
   const set = i ? [...COMMANDS].reverse() : COMMANDS;
-  [...set, ...set, ...set, ...set].forEach(c => $(id).append(el("div", "ticker-item cmd-icon", c.icon)));
+  [...set, ...set, ...set, ...set].forEach(c => $(id).append(iconBox("ticker-item cmd-icon", c.icon)));
 });
 render();
+
+/* Команда дня: меняется раз в сутки */
+const now = new Date(), day = Math.floor((now.getTime() - now.getTimezoneOffset() * 60000) / 86400000);
+const today = COMMANDS[day % COMMANDS.length];
+$("dayName").textContent = today.name;
+$("dayIcon").replaceWith(iconBox("app-grid-icon cmd-icon", today.icon));
+$("dayCard").onclick = () => openInfo(today);
+/* Плитки категорий */
+[["system","Система","battery"],["focus","Фокус","belloff"],["media","Медиа","image"],["other","Другие","pdf"]].forEach(([key, title, icon]) => {
+  const tile = el("button", "cat-tile"); tile.type = "button";
+  const box = el("span", "app-grid-icon cmd-icon"); box.dataset.cat = key; box.append(svg(icon));
+  const n = COMMANDS.filter(c => c.category === key).length;
+  const word = n % 10 === 1 && n % 100 !== 11 ? "команда" : [2,3,4].includes(n % 10) && ![12,13,14].includes(n % 100) ? "команды" : "команд";
+  const text = el("span", ""); text.append(el("b", "", title), el("small", "", n + " " + word));
+  tile.append(box, text);
+  tile.onclick = e => { e.stopPropagation(); document.querySelector('.cat-item[data-cat="' + key + '"]').click(); $("search").value = ""; render(); go("mainApp"); };
+  $("catTiles").append(tile);
+});
 </script>
 </body>
 </html>
