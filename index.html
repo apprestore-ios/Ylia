@@ -504,9 +504,21 @@
 
       /* ===== Главная: бегущие строки, панель преимуществ, ссылки ===== */
       #welcomeApp { justify-content: flex-start; gap: clamp(10px, 1.8dvh, 16px); margin-bottom: -28px; overflow: hidden; max-height: calc(100dvh - 84px); overscroll-behavior: none; touch-action: none; }
-      #welcomeApp .hero-section { margin-bottom: 0; margin-top: 4px; }
-      #welcomeApp .welcome-cta { min-height: clamp(44px, 6.2dvh, 50px) !important; margin: clamp(4px, 0.8dvh, 8px) 0 clamp(8px, 1.6dvh, 15px) 0 !important; flex-shrink: 0; }
-      .icon-ticker { width: calc(100% + 32px); margin: 0 -16px clamp(6px, 1.5dvh, 14px); display: flex; flex-direction: column; gap: clamp(7px, 1.3dvh, 10px); overflow: hidden; flex-shrink: 0;
+      #welcomeApp .welcome-cta { min-height: clamp(50px, 6.4dvh, 56px); border-radius: 18px; font-size: 16px; font-weight: 750; flex-shrink: 0; margin: 0; }
+      .hero-card { width: 100%; flex-shrink: 0; margin-top: 4px; padding: 20px 18px 18px; text-align: left; border-radius: 26px; background: var(--card-bg); border: var(--card-border); box-shadow: var(--box-shadow), inset 0 1px 0 rgba(255,255,255,0.08); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); }
+      .hero-eyebrow { display: flex; align-items: center; gap: 10px; font-size: 11px; font-weight: 800; letter-spacing: 0.3em; text-transform: uppercase; color: var(--muted); }
+      .hero-dot { width: 10px; height: 10px; border-radius: 50%; background: #93c5fd; box-shadow: 0 0 10px rgba(96,165,250,0.7); flex-shrink: 0; }
+      .hero-h1 { margin: 14px 0 10px; font-size: clamp(28px, 8.4vw, 36px); font-weight: 800; line-height: 1.08; letter-spacing: -0.045em; color: var(--text); }
+      .hero-h1 span { color: var(--muted); }
+      .hero-sub { margin: 0 0 16px; font-size: clamp(14px, 4vw, 16px); line-height: 1.45; color: var(--muted); font-weight: 500; }
+      .hero-stats { display: flex; flex-direction: column; gap: 12px; }
+      .hero-stat { display: flex; align-items: center; gap: 9px; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; }
+      .hero-spark { width: 14px; height: 14px; flex-shrink: 0; fill: #60a5fa; }
+      .hero-stat-label { font-weight: 800; color: var(--muted); white-space: nowrap; }
+      .hero-stat-line { flex: 1; height: 1px; min-width: 12px; background: rgba(255,255,255,0.14); }
+      .hero-stat-val { font-weight: 800; color: #fff; font-size: 14px; letter-spacing: 0.14em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+      .welcome-mid { flex: 1 1 auto; width: 100%; min-height: 0; display: flex; flex-direction: column; justify-content: space-evenly; gap: 14px; }
+      .icon-ticker { width: calc(100% + 32px); margin: 0 -16px; display: flex; flex-direction: column; gap: clamp(7px, 1.3dvh, 10px); overflow: hidden; flex-shrink: 0;
           -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 14%, #000 86%, transparent 100%); }
       .ticker-row { overflow: hidden; }
       .ticker-track { display: flex; width: max-content; animation: tickerLeft 46s linear infinite; will-change: transform; }
@@ -515,21 +527,6 @@
       @keyframes tickerLeft { from { transform: translateX(0); } to { transform: translateX(-50%); } }
       @keyframes tickerRight { from { transform: translateX(-50%); } to { transform: translateX(0); } }
 
-      .wf-cards { width: 100%; flex: 0 0 auto; margin-top: clamp(12px, 2.2dvh, 22px); display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: repeat(2, minmax(96px, 112px)); column-gap: clamp(14px, 2.2dvh, 22px); row-gap: clamp(22px, 3dvh, 30px); }
-      .wf-card { --ac: #60a5fa; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: clamp(6px, 1dvh, 9px); text-align: center; padding: clamp(6px, 1.2dvh, 12px) 10px; border-radius: 20px; border: 1.5px solid transparent;
-          background: linear-gradient(rgba(15,23,42,0.9), rgba(15,23,42,0.9)) padding-box, linear-gradient(145deg, var(--ac) 0%, rgba(255,255,255,0.07) 42%, rgba(255,255,255,0.07) 62%, var(--ac) 100%) border-box;
-          box-shadow: 0 0 22px -6px var(--ac), inset 0 1px 0 rgba(255,255,255,0.07); min-width: 0; }
-      .wf-head { display: flex; align-items: center; justify-content: center; gap: 8px; }
-      .wf-ico { width: clamp(22px, 3.3dvh, 30px); height: clamp(22px, 3.3dvh, 30px); border-radius: clamp(7px, 1dvh, 9px); display: flex; align-items: center; justify-content: center; flex-shrink: 0; color: #fff; box-shadow: inset 0 0 0 1px rgba(255,255,255,0.18); }
-      .wf-ico svg { width: clamp(13px, 1.9dvh, 17px); height: clamp(13px, 1.9dvh, 17px); fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-      .wf-ico.c1 { background: linear-gradient(160deg, #60a5fa, #2563eb); }
-      .wf-ico.c2 { background: linear-gradient(160deg, #fbbf24, #f59e0b); }
-      .wf-ico.c3 { background: linear-gradient(160deg, #22d3ee, #0891b2); }
-      .wf-ico.c4 { background: linear-gradient(160deg, #c4b5fd, #7c3aed); }
-      .wf-ico.c5 { background: linear-gradient(160deg, #4ade80, #16a34a); }
-      .wf-ico.c6 { background: linear-gradient(160deg, #818cf8, #4f46e5); }
-      .wf-num { font-size: clamp(16px, 2.7dvh, 21px); font-weight: 800; line-height: 1.15; color: #fff; font-variant-numeric: tabular-nums; }
-      .wf-label { font-size: clamp(11px, 1.5dvh, 12px); color: var(--muted); line-height: 1.25; }
 
       .wl-bar { width: 100%; display: grid; grid-template-columns: 1fr 1px 1fr; align-items: stretch; flex-shrink: 0; margin-top: auto; background: rgba(30,41,59,0.45); border: 1px solid rgba(255,255,255,0.1); border-radius: 18px; backdrop-filter: blur(15px); -webkit-backdrop-filter: blur(15px); overflow: hidden; }
       .wl-div { background: rgba(255,255,255,0.1); margin: 9px 0; }
@@ -544,12 +541,12 @@
       .wl-text small { font-size: 11px; color: var(--muted); margin-top: 2px; white-space: nowrap; }
       @media (max-height: 700px) {
           #welcomeApp { gap: 10px; }
-          #welcomeApp .hero-title { margin-bottom: 0; }
-          .wf-card { padding: 5px 8px; border-radius: 16px; gap: 4px; }
-          .wf-label { font-size: clamp(11px, 1.65dvh, 11.5px); line-height: 1.2; }
+          
+          .hero-card { padding: 16px 16px 14px; }
+          .hero-sub { margin-bottom: 12px; }
           .wl-ico { width: 30px; height: 30px; }
       }
-      @media (max-height: 600px) { #welcomeApp { gap: 8px; } .ticker-row.reverse { display: none; } .wl-text small { display: none; } .wf-label { font-size: 11px; } }
+      @media (max-height: 600px) { #welcomeApp { gap: 8px; } .ticker-row.reverse { display: none; } .wl-text small { display: none; } }
       @media (prefers-reduced-motion: reduce) { .ticker-track { animation: none !important; } }
       .cart-header-row { display: flex; align-items: center; justify-content: center; position: relative; margin-bottom: 12px; }
       .cart-back-btn { position: absolute; left: 0; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; background: rgba(255,255,255,0.06); border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; color: var(--muted); cursor: pointer; text-decoration: none; }
@@ -574,149 +571,7 @@
         #singleTokenAppContainer .app-grid-card {
     min-height: 90px;
 }
-    
-/* ===== PRISM GLASS: единая прозрачная система для всех экранов ===== */
-:root {
-  --glass-1: rgba(215,226,245,.105);
-  --glass-2: rgba(215,226,245,.065);
-  --glass-line: rgba(232,240,255,.19);
-  --glass-highlight: rgba(255,255,255,.24);
-  --glass-shadow: 0 24px 70px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.16);
-  --card-bg: rgba(190,205,230,.085);
-  --card-border: 1px solid var(--glass-line);
-  --input-bg: rgba(205,220,245,.085);
-}
-body { background:#080b13; }
-.aurora-bg {
-  background-image:
-    radial-gradient(ellipse at 82% 8%, rgba(87,132,205,.25), transparent 42%),
-    radial-gradient(ellipse at 12% 38%, rgba(155,170,205,.13), transparent 42%),
-    linear-gradient(135deg,rgba(5,8,15,.58),rgba(8,13,25,.68)),
-    url("https://github.com/apprestore-ios/failes/releases/download/Логотипы/fon_saita.png");
-  background-size:cover; background-position:center top;
-}
-.top-navbar, .cart-fab-btn, .auth-box, .menu-sheet, .menu-item,
-.app-grid-card, .catalog-header, .catalog-notice, .apps-info, .reviews-link,
-.app-search, .cat-menu, .step-card, .legal-section-card, .faq-item,
-.story-slide-text, .story-img-wrap, .cart-item-row, .cart-summary-card,
-.requisites-card, .bulk-banner, .order-num-pill, .wl-bar, .hero-desc-box,
-.hero-link, .info-box, .admin-card, .stat-card, .modal-content,
-.confirm-box, .payment-card, .order-card, .my-order-card {
-  background: linear-gradient(145deg, rgba(220,232,250,.115), rgba(115,137,174,.055)) !important;
-  border: 1px solid rgba(232,240,255,.17) !important;
-  box-shadow: var(--glass-shadow) !important;
-  -webkit-backdrop-filter: blur(30px) saturate(165%) !important;
-  backdrop-filter: blur(30px) saturate(165%) !important;
-}
-.top-navbar { background:rgba(22,30,46,.58) !important; border-radius:24px; }
-.btn, .app-cart-btn, .app-grid-btn, .cart-bar-action, .req-copy-btn,
-.filter-btn, .search-clear, .cat-item, .story-arrow, .cart-back-btn,
-.back-btn, .burger-btn {
-  -webkit-backdrop-filter: blur(22px) saturate(160%);
-  backdrop-filter: blur(22px) saturate(160%);
-}
-.btn-primary, .cart-bar-action {
-  background:linear-gradient(135deg,rgba(115,174,255,.82),rgba(52,105,194,.76)) !important;
-  border:1px solid rgba(230,242,255,.38) !important;
-  box-shadow:0 12px 30px rgba(54,111,200,.22),inset 0 1px 0 rgba(255,255,255,.28) !important;
-}
-.btn-success { background:linear-gradient(135deg,rgba(79,190,145,.7),rgba(34,130,103,.65)) !important; }
-.btn-secondary { background:rgba(220,232,250,.09) !important; border:1px solid rgba(232,240,255,.2) !important; }
-.btn-danger-soft { background:rgba(238,115,130,.13) !important; }
-.app-grid-card { border-radius:24px !important; padding:14px 12px !important; }
-.app-grid-icon { border-radius:15px !important; }
-.app-cart-btn { border-radius:14px !important; background:rgba(170,205,255,.13) !important; border:1px solid rgba(200,225,255,.24) !important; }
-.app-price-tag, .cart-item-price { background:rgba(95,180,145,.13) !important; border-color:rgba(130,225,185,.24) !important; }
-.app-search { border-radius:17px !important; }
-.cat-menu { border-radius:20px !important; background:rgba(22,30,46,.84) !important; }
-.catalog-header { border-radius:18px !important; }
-.auth-box { border-radius:32px !important; }
-.menu-sheet { border-radius:30px 30px 0 0 !important; }
-.step-card, .legal-section-card, .faq-item, .story-slide-text { border-radius:20px !important; }
-.cart-item-row { border-radius:19px !important; }
-.cart-fab-btn { border-radius:25px !important; background:rgba(26,35,53,.72) !important; }
-.cart-summary-card, .requisites-card { border-radius:22px !important; }
-.wl-bar { border-radius:22px !important; }
-.wl-ico { box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); }
-
-/* Главная — единая крупная стеклянная панель по референсу */
-
-#welcomeApp { overflow:visible !important; max-height:none !important; min-height:calc(100dvh - 110px); gap:clamp(12px,2.2dvh,22px) !important; margin-bottom:0 !important; padding-bottom:max(18px,env(safe-area-inset-bottom)); }
-.home-glass-panel {
-  width:100%; min-height:clamp(285px,40dvh,360px); flex:0 0 auto;
-  position:relative; overflow:hidden; display:flex; flex-direction:column;
-  padding:clamp(22px,4.8vw,30px) clamp(20px,4.8vw,30px) 20px;
-  border-radius:26px;
-  border:1px solid rgba(235,242,255,.28);
-  background:
-    radial-gradient(ellipse at 88% 5%,rgba(126,161,226,.2),transparent 38%),
-    linear-gradient(145deg,rgba(221,231,247,.17),rgba(111,132,170,.075) 48%,rgba(14,22,39,.38));
-  -webkit-backdrop-filter:blur(38px) saturate(175%);
-  backdrop-filter:blur(38px) saturate(175%);
-  box-shadow:0 30px 80px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.07);
-}
-.home-glass-panel:before {
-  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
-  background:linear-gradient(125deg,rgba(255,255,255,.12),transparent 32%,transparent 72%,rgba(121,160,225,.08));
-}
-.home-eyebrow { position:relative; z-index:1; display:flex; align-items:center; gap:12px; color:rgba(222,231,246,.78); font-size:clamp(11px,3.2vw,14px); font-weight:800; letter-spacing:.28em; }
-.home-eyebrow-dot { width:13px; height:13px; border-radius:50%; background:#9bd2ff; box-shadow:0 0 18px rgba(125,190,255,.5); flex-shrink:0; }
-.home-display-title { position:relative; z-index:1; margin:clamp(28px,5dvh,42px) 0 0; color:#fff; font-size:clamp(37px,10.2vw,53px); font-weight:780; letter-spacing:-.075em; line-height:1.04; }
-.home-display-title span { color:rgba(184,195,216,.72); }
-.home-display-copy { position:relative; z-index:1; max-width:340px; margin:clamp(17px,3dvh,25px) 0 0; color:rgba(222,230,244,.76); font-size:clamp(17px,4.7vw,22px); line-height:1.45; font-weight:450; letter-spacing:-.025em; }
-.home-panel-footer { position:relative; z-index:1; margin-top:auto; padding-top:24px; display:flex; align-items:flex-end; justify-content:space-between; gap:10px; }
-.home-panel-caption { display:flex; align-items:center; gap:12px; color:rgba(190,203,225,.72); font-size:clamp(10px,2.9vw,13px); font-weight:800; letter-spacing:.2em; white-space:nowrap; }
-.home-sparkle { color:#a9d8ff; font-size:24px; line-height:1; }
-.home-panel-metrics { display:flex; flex-direction:column; align-items:flex-end; gap:5px; text-align:right; flex-shrink:0; }
-.home-panel-count { color:#fff; font-size:clamp(11px,3vw,14px); font-weight:850; letter-spacing:.1em; white-space:nowrap; }
-.home-panel-count strong { font-variant-numeric:tabular-nums; }
-.home-panel-price { display:flex; align-items:baseline; gap:6px; color:rgba(218,229,246,.72); font-size:10px; font-weight:750; letter-spacing:.12em; white-space:nowrap; }
-.home-panel-price strong { color:#fff; font-size:clamp(13px,3.5vw,16px); letter-spacing:0; font-variant-numeric:tabular-nums; }
-.search-icon { z-index:2; pointer-events:none; display:flex; align-items:center; justify-content:center; width:20px; height:20px; }
-.search-icon .sf-icon { width:18px; height:18px; display:block; stroke-width:2.2; }
-.app-search { padding-left:42px !important; }
-#welcomeApp .icon-ticker { margin-top:0; }
-#welcomeApp .welcome-cta { min-height:54px !important; border-radius:19px !important; font-size:16px !important; }
-#welcomeApp .wl-bar { margin-top:auto; }
-@media (max-width:360px) {
-  .home-glass-panel { min-height:290px; padding:22px 18px 20px; border-radius:23px; }
-  .home-display-title { font-size:36px; }
-  .home-panel-caption { letter-spacing:.13em; gap:7px; }
-}
-@media (max-height:700px) {
-  .home-glass-panel { min-height:300px; }
-  .home-display-title { margin-top:24px; }
-  .home-display-copy { margin-top:18px; font-size:17px; }
-  .home-panel-footer { padding-top:24px; }
-}
-@media (prefers-reduced-transparency: reduce) {
-  .home-glass-panel, .auth-box, .top-navbar, .menu-sheet { background:rgba(18,26,42,.94) !important; }
-}
-
-/* Правки: компактная панель главной, иконка поиска, политика/оферта */
-/* Главная: как на референсе */
-.home-glass-panel { min-height:0 !important; padding:16px 20px 12px !important; border-radius:26px !important; }
-.home-eyebrow { font-size:10px !important; letter-spacing:.22em !important; gap:10px !important; }
-.home-eyebrow-dot { width:10px !important; height:10px !important; }
-.home-display-title { margin-top:clamp(10px,1.6dvh,14px) !important; font-size:clamp(29px,8.3vw,34px) !important; }
-.home-display-copy { margin-top:8px !important; font-size:clamp(14px,3.9vw,15.5px) !important; max-width:340px !important; }
-.home-panel-footer { display:flex !important; flex-direction:column !important; align-items:stretch !important; gap:7px !important; padding-top:10px !important; }
-.home-glass-panel { text-align:left !important; }
-.home-row { display:flex; align-items:center; gap:10px; }
-.home-row-label { display:flex; align-items:center; gap:8px; color:rgba(190,203,225,.72); font-size:9.5px; font-weight:800; letter-spacing:.12em; white-space:nowrap; flex-shrink:0; }
-.home-sparkle { font-size:17px !important; }
-.home-panel-line { flex:1 1 20px; min-width:14px; height:1px; background:linear-gradient(90deg,rgba(190,203,225,.55),rgba(190,203,225,.05)); }
-.home-row-value { color:#fff; font-size:12px; font-weight:850; letter-spacing:.06em; white-space:nowrap; flex-shrink:0; font-variant-numeric:tabular-nums; }
-.home-row-value strong { font-weight:850; }
-@media (max-width:350px) { .home-row-label { letter-spacing:.05em; gap:6px; font-size:9px; } .home-row { gap:6px; } .home-glass-panel { padding-left:16px !important; padding-right:16px !important; } }
-.search-icon { left:14px !important; top:0 !important; bottom:0 !important; height:auto !important; margin:auto 0; transform:translateZ(0) !important; z-index:5 !important; color:rgba(190,203,225,.85) !important; }
-.search-icon .sf-icon { stroke:currentColor !important; }
-#policyApp .auth-box, #offerApp .auth-box {
-  background:transparent !important; border:none !important; box-shadow:none !important;
-  -webkit-backdrop-filter:none !important; backdrop-filter:none !important; padding-left:0 !important; padding-right:0 !important;
-}
-#policyApp .auth-title, #offerApp .auth-title, #policyApp .auth-description, #offerApp .auth-description { padding:0 6px; }
-</style>
+    </style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -795,22 +650,22 @@ body { background:#080b13; }
 </div>
 
 <div class="container" id="welcomeApp">
-    <section class="home-glass-panel" aria-label="AppRestore Collection">
-        <div class="home-eyebrow"><span class="home-eyebrow-dot"></span> APPRESTORE COLLECTION</div>
-        <h1 class="home-display-title">Ваши приложения.<br><span>В одном месте.</span></h1>
-        <p class="home-display-copy">Выберите нужное — мы подготовим установку для вашего iPhone.</p>
-        <div class="home-panel-footer">
-            <div class="home-row"><span class="home-row-label"><span class="home-sparkle">✦</span> КАТАЛОГ ПРИЛОЖЕНИЙ</span><span class="home-panel-line"></span><span class="home-row-value"><strong id="homeAppCount">0</strong> APPS</span></div>
-            <div class="home-row"><span class="home-row-label"><span class="home-sparkle">✦</span> ЦЕНА ПРИЛОЖЕНИЙ</span><span class="home-panel-line"></span><span class="home-row-value"><strong id="homeAppPrice">290 ₽</strong></span></div>
+    <section class="hero-card">
+        <div class="hero-eyebrow"><i class="hero-dot"></i><span>AppRestore Collection</span></div>
+        <h1 class="hero-h1">Ваши приложения.<br><span>В одном месте.</span></h1>
+        <p class="hero-sub">Выберите нужное — мы подготовим установку для вашего iPhone.</p>
+        <div class="hero-stats">
+            <div class="hero-stat"><svg class="hero-spark" viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg><span class="hero-stat-label">Каталог приложений</span><i class="hero-stat-line"></i><b class="hero-stat-val" id="heroAppCount">— APPS</b></div>
+            <div class="hero-stat"><svg class="hero-spark" viewBox="0 0 24 24"><path d="M12 2l2.4 7.6L22 12l-7.6 2.4L12 22l-2.4-7.6L2 12l7.6-2.4z"/></svg><span class="hero-stat-label">Цена приложений</span><i class="hero-stat-line"></i><b class="hero-stat-val">290 ₽</b></div>
         </div>
     </section>
-    <div class="icon-ticker" aria-hidden="true">
-        <div class="ticker-row"><div class="ticker-track" id="tickerTrack1"></div></div>
-        <div class="ticker-row reverse"><div class="ticker-track" id="tickerTrack2"></div></div>
+    <div class="welcome-mid">
+        <div class="icon-ticker" aria-hidden="true">
+            <div class="ticker-row"><div class="ticker-track" id="tickerTrack1"></div></div>
+            <div class="ticker-row reverse"><div class="ticker-track" id="tickerTrack2"></div></div>
+        </div>
+        <button type="button" class="btn btn-primary welcome-cta" onclick="openCatalog()">Выбрать приложения</button>
     </div>
-    <button type="button" class="btn btn-primary welcome-cta" onclick="openCatalog()" style="font-size: 15.5px; border-radius: 16px;">
-        Выбрать приложения
-    </button>
     <div class="wl-bar">
         <a href="https://t.me/apprestore_ios" target="_blank" class="wl-item"><span class="wl-ico tg"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-tg"/></svg></span><span class="wl-text"><b>Мы в Telegram</b><small>наш канал</small></span></a>
         <div class="wl-div"></div>
@@ -843,8 +698,8 @@ body { background:#080b13; }
     </a>
     </div>
     <div class="app-search-wrap">
-        <input type="text" id="appSearchInput" class="app-search" placeholder="Найти приложение..." autocomplete="off" oninput="filterApps()">
         <span class="search-icon"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-search"/></svg></span>
+        <input type="text" id="appSearchInput" class="app-search" placeholder="Найти приложение..." autocomplete="off" oninput="filterApps()">
         <button type="button" id="searchClear" class="search-clear" onclick="clearAppSearch()"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-clear"/></svg></button>
         <button type="button" id="filterBtn" class="filter-btn" onclick="toggleCatMenu(event)" aria-label="Категории" aria-expanded="false">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M7 12h10M10 17h4"/></svg>
@@ -1735,17 +1590,6 @@ function startTokenCountdown(expiresAtTimestamp) {
     }
     updateTimer();
     tokenCountdownInterval = setInterval(updateTimer, 1000);
-}
-
-function updateHomeAppCount() {
-    const visibleApps = Array.isArray(appsData) ? appsData.filter(app => isAppVisible(app.key)) : [];
-    const countEl = document.getElementById("homeAppCount");
-    const priceEl = document.getElementById("homeAppPrice");
-    if (countEl) countEl.textContent = String(visibleApps.length);
-    if (priceEl) {
-        const prices = visibleApps.map(app => getAppPrice(app.key)).filter(price => Number.isFinite(price) && price > 0);
-        priceEl.textContent = prices.length ? `${Math.min(...prices)} ₽` : "—";
-    }
 }
 
 function generateAppsGrid() {
@@ -3097,6 +2941,7 @@ function filterApps() {
 
     const emptyEl = document.getElementById("searchEmpty");
     if (emptyEl) emptyEl.style.display = count === 0 ? "block" : "none";
+    updateHeroStats();
     const countEl = document.getElementById("appCountDisplay");
     if (countEl) {
         const prev = countEl.textContent;
@@ -3107,7 +2952,6 @@ function filterApps() {
             countEl.classList.add("bump");
         }
     }
-    updateHomeAppCount();
 }
 
 function clearAppSearch() {
@@ -3246,6 +3090,12 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
 });
 
+function updateHeroStats() {
+    const el = document.getElementById("heroAppCount");
+    if (!el) return;
+    el.textContent = appsData.filter(a => isAppVisible(a.key)).length + " APPS";
+}
+
 function renderIconTicker() {
     const fill = (id, list) => {
         const track = document.getElementById(id);
@@ -3257,6 +3107,7 @@ function renderIconTicker() {
     fill("tickerTrack2", appsData.slice(12, 24));
 }
 renderIconTicker();
+updateHeroStats();
 </script>
 </body>
 </html>
