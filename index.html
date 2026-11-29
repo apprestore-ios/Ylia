@@ -729,6 +729,10 @@
 #welcomeApp .icon-ticker { margin:2px -16px 0; }
 #welcomeApp .lp-section { padding-top:20px; }
 #welcomeApp #lp-about { margin-top:0; padding-top:20px; }
+#welcomeApp .lp-logo { width:76px; height:76px; border-radius:0; background:none; box-shadow:none; object-fit:contain; margin:-6px -4px -6px -6px; filter:drop-shadow(0 6px 14px rgba(0,0,0,.45)); }
+#welcomeApp .lp-chev { animation:none; transform:none; }
+#welcomeApp .lp-scroll { text-align:left; }
+#welcomeApp .lp-scroll b, #welcomeApp .lp-scroll small { text-align:left; }
     </style>
 </head>
 <body>
@@ -819,7 +823,7 @@
           <a class="lp-btn lp-btn-main" href="#" onclick="openCatalog();return false;">Открыть каталог <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
           <a class="lp-btn lp-btn-ghost" href="https://t.me/apprestore_ios" target="_blank" rel="noopener"><svg viewBox="0 0 24 24"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg> Мы в Telegram</a>
         </div>
-        <a class="lp-scroll" href="#lp-about" onclick="lpScrollTo('lp-about');return false;"><div><b>Листайте вниз</b><small>Ниже — о проекте, преимущества и цены</small></div><span class="lp-chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></a>
+        <a class="lp-scroll" href="#lp-first" onclick="lpScrollTo('lp-first');return false;"><div><b>Листайте вниз</b><small>Ниже — о проекте, преимущества и цены</small></div><span class="lp-chev"><svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></span></a>
       </div>
 
       <div class="icon-ticker" aria-hidden="true">
@@ -834,7 +838,7 @@
       <h2 class="lp-reveal">Что такое AppRestore IOS</h2>
       <p class="lp-sub lp-reveal">Сервис, который собирает нужные приложения для iPhone в одном каталоге и помогает установить их без лишней суеты.</p>
       <div class="lp-about">
-        <div class="lp-panel lp-reveal">
+        <div class="lp-panel lp-reveal" id="lp-first">
           <p><b>Вы выбираете — мы готовим.</b> Открываете каталог, добавляете приложения в корзину и оплачиваете заказ прямо на сайте. Каждому заказу присваивается номер, поэтому всегда понятно, на каком этапе вы находитесь.</p>
           <p>После подтверждения оплаты вы получаете разовую ссылку для установки в Safari — приложения загружаются на главный экран iPhone.</p>
           <p><b>Зачем это нужно.</b> Многие нужные сервисы — банки, соцсети, мессенджеры, приложения для повседневных задач — бывает неудобно или невозможно поставить привычным способом. AppRestore IOS собирает такие приложения в одном каталоге и берёт подготовку установки на себя.</p>
