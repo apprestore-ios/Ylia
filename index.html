@@ -575,62 +575,119 @@
     min-height: 90px;
 }
     
-      /* PRISM GLASS — complete catalog visual system */
-      body:has(#mainApp.active-screen) .aurora-bg {
-        background-image:radial-gradient(ellipse at 12% 8%,rgba(68,145,255,.22),transparent 38%),radial-gradient(ellipse at 88% 36%,rgba(131,105,255,.17),transparent 34%),linear-gradient(160deg,rgba(5,9,17,.42),rgba(5,9,17,.72)),url("https://github.com/apprestore-ios/failes/releases/download/Логотипы/fon_saita.png");
-        background-size:cover;background-position:center top;
-      }
-      #mainApp { gap:15px;padding:0 15px 130px; }
-      .catalog-hero { width:100%;position:relative;overflow:hidden;padding:22px 20px 17px;border-radius:30px 30px 30px 10px;background:linear-gradient(145deg,rgba(255,255,255,.17),rgba(255,255,255,.035) 48%,rgba(98,145,255,.08));border:1px solid rgba(255,255,255,.25);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),inset 0 -18px 35px rgba(255,255,255,.018),0 22px 48px rgba(0,0,0,.24);backdrop-filter:blur(34px) saturate(185%);-webkit-backdrop-filter:blur(34px) saturate(185%); }
-      .catalog-hero:before { content:"";position:absolute;width:210px;height:210px;right:-78px;top:-112px;border-radius:50%;background:radial-gradient(circle,rgba(126,180,255,.34),transparent 68%);pointer-events:none; }
-      .catalog-kicker { display:flex;align-items:center;gap:8px;font-size:9px;letter-spacing:2px;font-weight:800;color:rgba(226,237,255,.72); }
-      .catalog-live-dot { width:6px;height:6px;border-radius:50%;background:#a9d8ff;box-shadow:0 0 12px #80c4ff; }
-      .catalog-hero-title { position:relative;margin-top:18px;font-size:clamp(29px,8vw,37px);line-height:1.02;letter-spacing:-1.7px;font-weight:780;color:#fff; }
-      .catalog-hero-title span { color:rgba(221,235,255,.58);font-weight:550; }
-      .catalog-hero-copy { max-width:265px;margin:12px 0 19px;color:rgba(231,239,252,.72);font-size:12px;line-height:1.5; }
-      .catalog-hero-bottom { display:flex;align-items:center;gap:8px;color:rgba(220,232,250,.55);font-size:8px;font-weight:800;letter-spacing:1.35px; }
-      .catalog-glass-mark { color:#b8d9ff;font-size:14px; }.catalog-hero-line { height:1px;flex:1;background:linear-gradient(90deg,rgba(255,255,255,.35),transparent); }
-      .catalog-hero-bottom #catalogHeroCount { color:#fff;font-size:10px;letter-spacing:.5px; }
-      #mainApp .top-row { gap:9px;margin:0; }
-      #mainApp .apps-info,#mainApp .reviews-link { height:50px;border-radius:17px;padding:0 11px;background:rgba(255,255,255,.075);border:1px solid rgba(255,255,255,.2);box-shadow:inset 0 1px 0 rgba(255,255,255,.13),0 10px 24px rgba(0,0,0,.15);backdrop-filter:blur(28px) saturate(175%);-webkit-backdrop-filter:blur(28px) saturate(175%); }
-      #mainApp .apps-info-icon,#mainApp .reviews-link-icon { width:30px;height:30px;border-radius:11px;background:rgba(255,255,255,.12);box-shadow:inset 0 1px 0 rgba(255,255,255,.22);color:#d8eaff; }
-      #mainApp .reviews-link-icon { color:#ffe2a6; }#mainApp .apps-info-text,#mainApp .reviews-link-text { font-size:11px;font-weight:700; }
-      #mainApp .apps-info-num { background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);border-radius:10px;color:#fff;font-size:13px; }
-      #mainApp .app-search-wrap { margin:0; }#mainApp .app-search { height:54px;padding-left:44px;padding-right:88px;border-radius:18px;color:#fff;background:rgba(255,255,255,.085);border:1px solid rgba(255,255,255,.23);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 26px rgba(0,0,0,.13);backdrop-filter:blur(30px) saturate(190%);-webkit-backdrop-filter:blur(30px) saturate(190%);font-size:14px; }
-      #mainApp .app-search::placeholder { color:rgba(228,237,250,.48); }#mainApp .search-icon { left:16px;color:rgba(224,237,255,.72); }
-      #mainApp .filter-btn { right:8px;width:37px;height:37px;border-radius:12px;background:rgba(255,255,255,.13);color:#e6f1ff; }
-      #mainApp .filter-btn.open,#mainApp .filter-btn.has-filter { background:rgba(132,184,255,.24);color:#fff; }
-      #mainApp .cat-menu { top:61px;border-radius:19px;background:rgba(18,27,43,.78);border:1px solid rgba(255,255,255,.24);backdrop-filter:blur(36px) saturate(180%);-webkit-backdrop-filter:blur(36px) saturate(180%); }
-      #mainApp .cat-item { border-radius:13px;padding:12px;color:rgba(245,248,255,.88); }#mainApp .cat-item.active { background:rgba(255,255,255,.12); }
-      #mainApp .cat-item.active .sf-icon,#mainApp .cat-item.active .cat-check { color:#b9dcff; }
-      #mainApp .apps-grid-container { grid-template-columns:repeat(2,minmax(0,1fr));gap:11px;padding:2px 1px 30px; }
-      #mainApp .app-grid-card { min-height:178px;padding:13px 12px 12px;gap:0;justify-content:space-between;overflow:hidden;border-radius:23px 23px 23px 8px;background:linear-gradient(145deg,rgba(255,255,255,.155),rgba(255,255,255,.045) 58%,rgba(131,166,224,.055));border:1px solid rgba(255,255,255,.24);box-shadow:inset 0 1px 0 rgba(255,255,255,.27),inset 0 -1px 0 rgba(255,255,255,.055),0 15px 32px rgba(0,0,0,.2);backdrop-filter:blur(30px) saturate(180%);-webkit-backdrop-filter:blur(30px) saturate(180%);transition:transform .25s,border-color .25s; }
-      #mainApp .app-grid-card:before { content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,rgba(255,255,255,.48),transparent);pointer-events:none; }
-      #mainApp .app-grid-card:after { content:"";position:absolute;width:110px;height:110px;right:-62px;bottom:-67px;border-radius:50%;background:rgba(151,194,255,.11);filter:blur(18px);pointer-events:none; }
-      #mainApp .app-grid-card:active { transform:scale(.975);border-color:rgba(202,226,255,.5); }
-      #mainApp .app-card-topline { display:flex;align-items:center;justify-content:space-between;color:rgba(224,236,255,.43);font-size:8px;letter-spacing:1.1px;font-weight:800; }
-      #mainApp .app-card-index { color:rgba(226,239,255,.62);font-size:13px; }
-      #mainApp .app-card-identity { display:flex;align-items:center;gap:10px;width:100%;min-width:0;margin:13px 0 12px; }
-      #mainApp .app-grid-icon { width:48px;height:48px;border-radius:15px;border:1px solid rgba(255,255,255,.28);box-shadow:0 8px 18px rgba(0,0,0,.28); }
-      #mainApp .app-card-name-wrap { min-width:0;flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left; }
-      #mainApp .app-grid-name { font-size:13px;font-weight:760;letter-spacing:-.35px;line-height:1.18;color:#fff;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical; }
-      #mainApp .app-grid-subname { font-size:10px;color:rgba(224,235,250,.62);margin-top:4px; }#mainApp .app-grid-version { font-size:9px;color:rgba(224,235,250,.43);margin-top:5px; }
-      #mainApp .app-card-footer { display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:10px;border-top:1px solid rgba(255,255,255,.12);position:relative;z-index:1; }
-      #mainApp .app-price-tag { margin:0;padding:0;background:none;border:0;border-radius:0;color:#e8f4ff;font-size:14px;font-weight:780; }
-      #mainApp .app-price-tag .new-price-bold { color:#fff;font-weight:800; }#mainApp .app-price-tag .diagonal-strike { font-size:10px;color:rgba(255,255,255,.42); }
-      #mainApp .app-cart-btn { width:37px;height:37px;border-radius:13px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.27);color:#f2f7ff;box-shadow:inset 0 1px 0 rgba(255,255,255,.2); }
-      #mainApp .app-cart-btn.in-cart { background:rgba(114,205,163,.22);border-color:rgba(151,239,197,.45);color:#b8ffdc; }
-      #mainApp .app-new-badge { top:31px;right:10px;border-radius:7px;background:rgba(165,202,255,.2);border:1px solid rgba(213,231,255,.3);box-shadow:none;font-size:8px;letter-spacing:1px;padding:3px 6px; }
-      #mainApp .app-sale-badge { top:0;left:0;border-radius:0 0 9px 0;background:rgba(255,157,157,.22);border:0;box-shadow:none;font-size:8px;letter-spacing:1px; }
-      #mainApp .bulk-banner { border-radius:18px;background:rgba(190,255,220,.09);border:1px solid rgba(190,255,220,.22);box-shadow:inset 0 1px 0 rgba(255,255,255,.12);backdrop-filter:blur(25px);-webkit-backdrop-filter:blur(25px); }
-      #mainApp .bulk-banner-icon { border-radius:12px;background:rgba(190,255,220,.13);color:#baffd8; }
-      #mainApp .bulk-banner-title b { color:#c0ffdd; }
-      .cart-fab-btn { background:rgba(225,239,255,.14)!important;border:1px solid rgba(255,255,255,.3)!important;backdrop-filter:blur(36px) saturate(190%)!important;-webkit-backdrop-filter:blur(36px) saturate(190%)!important;border-radius:23px!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 18px 40px rgba(0,0,0,.34)!important; }
-      .cart-bar-action { border-radius:16px!important;background:linear-gradient(135deg,rgba(214,233,255,.95),rgba(145,190,255,.88))!important;color:#14243b!important;border:1px solid rgba(255,255,255,.55)!important;box-shadow:0 8px 22px rgba(94,151,226,.22)!important; }
-      @media(max-width:360px) { #mainApp .app-grid-card{min-height:170px;padding:11px 9px 10px}#mainApp .app-grid-icon{width:42px;height:42px;border-radius:13px}#mainApp .app-card-identity{gap:8px}#mainApp .app-grid-name{font-size:12px} }
-      @media(prefers-reduced-motion:reduce) { #mainApp .app-grid-card{transition:none} }
+/* ===== PRISM GLASS: единая прозрачная система для всех экранов ===== */
+:root {
+  --glass-1: rgba(215,226,245,.105);
+  --glass-2: rgba(215,226,245,.065);
+  --glass-line: rgba(232,240,255,.19);
+  --glass-highlight: rgba(255,255,255,.24);
+  --glass-shadow: 0 24px 70px rgba(0,0,0,.38), inset 0 1px 0 rgba(255,255,255,.16);
+  --card-bg: rgba(190,205,230,.085);
+  --card-border: 1px solid var(--glass-line);
+  --input-bg: rgba(205,220,245,.085);
+}
+body { background:#080b13; }
+.aurora-bg {
+  background-image:
+    radial-gradient(ellipse at 82% 8%, rgba(87,132,205,.25), transparent 42%),
+    radial-gradient(ellipse at 12% 38%, rgba(155,170,205,.13), transparent 42%),
+    linear-gradient(135deg,rgba(5,8,15,.58),rgba(8,13,25,.68)),
+    url("https://github.com/apprestore-ios/failes/releases/download/Логотипы/fon_saita.png");
+  background-size:cover; background-position:center top;
+}
+.top-navbar, .cart-fab-btn, .auth-box, .menu-sheet, .menu-item,
+.app-grid-card, .catalog-header, .catalog-notice, .apps-info, .reviews-link,
+.app-search, .cat-menu, .step-card, .legal-section-card, .faq-item,
+.story-slide-text, .story-img-wrap, .cart-item-row, .cart-summary-card,
+.requisites-card, .bulk-banner, .order-num-pill, .wl-bar, .hero-desc-box,
+.hero-link, .info-box, .admin-card, .stat-card, .modal-content,
+.confirm-box, .payment-card, .order-card, .my-order-card {
+  background: linear-gradient(145deg, rgba(220,232,250,.115), rgba(115,137,174,.055)) !important;
+  border: 1px solid rgba(232,240,255,.17) !important;
+  box-shadow: var(--glass-shadow) !important;
+  -webkit-backdrop-filter: blur(30px) saturate(165%) !important;
+  backdrop-filter: blur(30px) saturate(165%) !important;
+}
+.top-navbar { background:rgba(22,30,46,.58) !important; border-radius:24px; }
+.btn, .app-cart-btn, .app-grid-btn, .cart-bar-action, .req-copy-btn,
+.filter-btn, .search-clear, .cat-item, .story-arrow, .cart-back-btn,
+.back-btn, .burger-btn {
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  backdrop-filter: blur(22px) saturate(160%);
+}
+.btn-primary, .cart-bar-action {
+  background:linear-gradient(135deg,rgba(115,174,255,.82),rgba(52,105,194,.76)) !important;
+  border:1px solid rgba(230,242,255,.38) !important;
+  box-shadow:0 12px 30px rgba(54,111,200,.22),inset 0 1px 0 rgba(255,255,255,.28) !important;
+}
+.btn-success { background:linear-gradient(135deg,rgba(79,190,145,.7),rgba(34,130,103,.65)) !important; }
+.btn-secondary { background:rgba(220,232,250,.09) !important; border:1px solid rgba(232,240,255,.2) !important; }
+.btn-danger-soft { background:rgba(238,115,130,.13) !important; }
+.app-grid-card { border-radius:24px !important; padding:14px 12px !important; }
+.app-grid-icon { border-radius:15px !important; }
+.app-cart-btn { border-radius:14px !important; background:rgba(170,205,255,.13) !important; border:1px solid rgba(200,225,255,.24) !important; }
+.app-price-tag, .cart-item-price { background:rgba(95,180,145,.13) !important; border-color:rgba(130,225,185,.24) !important; }
+.app-search { border-radius:17px !important; }
+.cat-menu { border-radius:20px !important; background:rgba(22,30,46,.84) !important; }
+.catalog-header { border-radius:18px !important; }
+.auth-box { border-radius:32px !important; }
+.menu-sheet { border-radius:30px 30px 0 0 !important; }
+.step-card, .legal-section-card, .faq-item, .story-slide-text { border-radius:20px !important; }
+.cart-item-row { border-radius:19px !important; }
+.cart-fab-btn { border-radius:25px !important; background:rgba(26,35,53,.72) !important; }
+.cart-summary-card, .requisites-card { border-radius:22px !important; }
+.wl-bar { border-radius:22px !important; }
+.wl-ico { box-shadow:inset 0 0 0 1px rgba(255,255,255,.14); }
 
-    </style>
+/* Главная — единая крупная стеклянная панель по референсу */
+
+#welcomeApp { overflow:visible !important; max-height:none !important; min-height:calc(100dvh - 110px); gap:clamp(12px,2.2dvh,22px) !important; margin-bottom:0 !important; padding-bottom:max(18px,env(safe-area-inset-bottom)); }
+.home-glass-panel {
+  width:100%; min-height:clamp(330px,49dvh,440px); flex:0 0 auto;
+  position:relative; overflow:hidden; display:flex; flex-direction:column;
+  padding:clamp(25px,5.5vw,36px) clamp(22px,5.2vw,34px) 24px;
+  border-radius:clamp(30px,7vw,42px);
+  border:1px solid rgba(235,242,255,.28);
+  background:
+    radial-gradient(ellipse at 88% 5%,rgba(126,161,226,.2),transparent 38%),
+    linear-gradient(145deg,rgba(221,231,247,.17),rgba(111,132,170,.075) 48%,rgba(14,22,39,.38));
+  -webkit-backdrop-filter:blur(38px) saturate(175%);
+  backdrop-filter:blur(38px) saturate(175%);
+  box-shadow:0 30px 80px rgba(0,0,0,.42),inset 0 1px 0 rgba(255,255,255,.24),inset 0 -1px 0 rgba(255,255,255,.07);
+}
+.home-glass-panel:before {
+  content:""; position:absolute; inset:0; pointer-events:none; border-radius:inherit;
+  background:linear-gradient(125deg,rgba(255,255,255,.12),transparent 32%,transparent 72%,rgba(121,160,225,.08));
+}
+.home-eyebrow { position:relative; z-index:1; display:flex; align-items:center; gap:12px; color:rgba(222,231,246,.78); font-size:clamp(11px,3.2vw,14px); font-weight:800; letter-spacing:.28em; }
+.home-eyebrow-dot { width:13px; height:13px; border-radius:50%; background:#9bd2ff; box-shadow:0 0 18px rgba(125,190,255,.5); flex-shrink:0; }
+.home-display-title { position:relative; z-index:1; margin:clamp(38px,7dvh,64px) 0 0; color:#fff; font-size:clamp(37px,10.2vw,53px); font-weight:780; letter-spacing:-.075em; line-height:1.04; }
+.home-display-title span { color:rgba(184,195,216,.72); }
+.home-display-copy { position:relative; z-index:1; max-width:340px; margin:clamp(22px,4dvh,34px) 0 0; color:rgba(222,230,244,.76); font-size:clamp(17px,4.7vw,22px); line-height:1.45; font-weight:450; letter-spacing:-.025em; }
+.home-panel-footer { position:relative; z-index:1; margin-top:auto; padding-top:34px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.home-panel-caption { display:flex; align-items:center; gap:12px; color:rgba(190,203,225,.72); font-size:clamp(10px,2.9vw,13px); font-weight:800; letter-spacing:.2em; white-space:nowrap; }
+.home-sparkle { color:#a9d8ff; font-size:24px; line-height:1; }
+.home-panel-count { color:#fff; font-size:clamp(12px,3.4vw,16px); font-weight:850; letter-spacing:.13em; white-space:nowrap; }
+.home-panel-count strong { font-variant-numeric:tabular-nums; }
+#welcomeApp .icon-ticker { margin-top:0; }
+#welcomeApp .welcome-cta { min-height:54px !important; border-radius:19px !important; font-size:16px !important; }
+#welcomeApp .wl-bar { margin-top:auto; }
+@media (max-width:360px) {
+  .home-glass-panel { min-height:340px; padding:24px 20px 22px; }
+  .home-display-title { font-size:36px; }
+  .home-panel-caption { letter-spacing:.13em; gap:7px; }
+}
+@media (max-height:700px) {
+  .home-glass-panel { min-height:300px; }
+  .home-display-title { margin-top:28px; }
+  .home-display-copy { margin-top:18px; font-size:17px; }
+  .home-panel-footer { padding-top:24px; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .home-glass-panel, .auth-box, .top-navbar, .menu-sheet { background:rgba(18,26,42,.94) !important; }
+}
+
+</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
@@ -709,9 +766,15 @@
 </div>
 
 <div class="container" id="welcomeApp">
-    <div class="hero-section">
-        <div class="hero-title">Приложения для <span>iPhone</span> быстро и понятно</div>
-    </div>
+    <section class="home-glass-panel" aria-label="AppRestore Collection">
+        <div class="home-eyebrow"><span class="home-eyebrow-dot"></span> APPRESTORE COLLECTION</div>
+        <h1 class="home-display-title">Ваши приложения.<br><span>В одном месте.</span></h1>
+        <p class="home-display-copy">Выберите нужное — мы подготовим установку для вашего iPhone.</p>
+        <div class="home-panel-footer">
+            <div class="home-panel-caption"><span class="home-sparkle">✦</span> КАТАЛОГ ПРИЛОЖЕНИЙ</div>
+            <div class="home-panel-count"><strong id="homeAppCount">0</strong><span> APPS</span></div>
+        </div>
+    </section>
     <div class="icon-ticker" aria-hidden="true">
         <div class="ticker-row"><div class="ticker-track" id="tickerTrack1"></div></div>
         <div class="ticker-row reverse"><div class="ticker-track" id="tickerTrack2"></div></div>
@@ -719,12 +782,6 @@
     <button type="button" class="btn btn-primary welcome-cta" onclick="openCatalog()" style="font-size: 15.5px; border-radius: 16px;">
         Выбрать приложения
     </button>
-    <div class="wf-cards">
-        <div class="wf-card" style="--ac: #60a5fa;"><div class="wf-head"><span class="wf-ico c1"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></span><div class="wf-num">60+</div></div><div class="wf-label">приложений в каталоге, доступных для установки</div></div>
-        <div class="wf-card" style="--ac: #fbbf24;"><div class="wf-head"><span class="wf-ico c2"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><polyline points="12 7 12 12 15.5 14"/></svg></span><div class="wf-num">5 мин</div></div><div class="wf-label">обычно занимает установка</div></div>
-        <div class="wf-card" style="--ac: #a78bfa;"><div class="wf-head"><span class="wf-ico c4"><svg viewBox="0 0 24 24"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2.5 3.5h3l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.2a1.5 1.5 0 0 0 1.5-1.1L21 8H6.3"/></svg></span><div class="wf-num">на сайте</div></div><div class="wf-label">быстрый выбор приложений, оплата и установка</div></div>
-        <div class="wf-card" style="--ac: #818cf8;"><div class="wf-head"><span class="wf-ico c6"><svg viewBox="0 0 24 24"><path d="M12 2.8 4.5 5.8v5.7c0 4.6 3.1 8.2 7.5 9.7 4.4-1.5 7.5-5.1 7.5-9.7V5.8z"/><polyline points="8.8 12 11 14.2 15.2 9.8"/></svg></span><div class="wf-num">100%</div></div><div class="wf-label">безопасно для iOS: не нужен пароль от учетной записи Apple ID</div></div>
-    </div>
     <div class="wl-bar">
         <a href="https://t.me/apprestore_ios" target="_blank" class="wl-item"><span class="wl-ico tg"><svg class="sf-icon" viewBox="0 0 24 24"><use href="#i-tg"/></svg></span><span class="wl-text"><b>Мы в Telegram</b><small>наш канал</small></span></a>
         <div class="wl-div"></div>
@@ -742,18 +799,6 @@
             <div class="bulk-banner-sub">При покупке от 3 приложений</div>
         </div>
     </div>
-    <section class="catalog-hero">
-        <div class="catalog-kicker"><span class="catalog-live-dot"></span> APPRESTORE COLLECTION</div>
-        <div class="catalog-hero-title">Ваши приложения.<br><span>В одном месте.</span></div>
-        <p class="catalog-hero-copy">Выберите нужное — мы подготовим установку для вашего iPhone.</p>
-        <div class="catalog-hero-bottom"><span class="catalog-glass-mark">✦</span><span>КАТАЛОГ ПРИЛОЖЕНИЙ</span><span class="catalog-hero-line"></span><span id="catalogHeroCount">60+</span></div>
-    </section>
-    <section class="catalog-hero">
-        <div class="catalog-kicker"><span class="catalog-live-dot"></span> APPRESTORE COLLECTION</div>
-        <div class="catalog-hero-title">Ваши приложения.<br><span>В одном месте.</span></div>
-        <p class="catalog-hero-copy">Выберите нужное — мы подготовим установку для вашего iPhone.</p>
-        <div class="catalog-hero-bottom"><span class="catalog-glass-mark">✦</span><span>КАТАЛОГ ПРИЛОЖЕНИЙ</span><span class="catalog-hero-line"></span><span id="catalogHeroCount">60+ APPS</span></div>
-    </section>
     <div class="top-row">
     <div class="apps-info">
         <div class="apps-info-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/><rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/><rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/></svg></div>
@@ -1663,6 +1708,12 @@ function startTokenCountdown(expiresAtTimestamp) {
     tokenCountdownInterval = setInterval(updateTimer, 1000);
 }
 
+function updateHomeAppCount() {
+    const count = Array.isArray(appsData) ? appsData.filter(app => isAppVisible(app.key)).length : 0;
+    const el = document.getElementById("homeAppCount");
+    if (el) el.textContent = String(count);
+}
+
 function generateAppsGrid() {
     const container = document.getElementById("appListContainer");
     if (!container) return;
@@ -1686,29 +1737,28 @@ function generateAppsGrid() {
         }
         
         html += `
-        <article class="app-grid-card ${isVisible ? '' : 'app-unavailable'}" id="appCard_${app.key}" data-key="${app.key}" data-category="${app.category}">
+        <div class="app-grid-card ${isVisible ? '' : 'app-unavailable'}" id="appCard_${app.key}" data-key="${app.key}" data-category="${app.category}">
             <span class="app-sale-badge ${price < 290 ? 'visible' : ''}" id="gridSale_${app.key}">SALE</span>
             <span class="app-new-badge ${isNew ? 'visible' : ''}" id="gridNew_${app.key}">NEW</span>
-            <div class="app-card-topline"><span>APP / ${String(app.category || 'OTHER').toUpperCase()}</span><span class="app-card-index">✳</span></div>
-            <div class="app-card-identity">
+            <div style="display: flex; flex-direction: row; align-items: stretch; gap: 10px; width: 100%; flex: 1;">
                 <img loading="lazy" src="${app.icon}" class="app-grid-icon" alt="${app.name}">
-                <div class="app-card-name-wrap">
+                <div style="display: flex; flex-direction: column; align-items: flex-start; text-align: left; overflow: hidden; width: 100%; justify-content: flex-start; min-width: 0; flex: 1;">
                     <div class="app-grid-name">${mainName}</div>
                     ${subName ? '<div class="app-grid-subname">' + subName + '</div>' : ''}
                     <div class="app-grid-version">${app.ios}</div>
                 </div>
             </div>
-            <div class="app-card-footer">
-                <div class="app-price-tag" id="gridPrice_${app.key}">${priceHtml}</div>
-                <button type="button" class="app-cart-btn ${isInCart ? 'in-cart' : ''}" id="gridBtn_${app.key}" onclick="toggleCart('${app.key}', this)" aria-label="${isInCart ? 'Убрать из корзины' : 'Добавить в корзину'}">
-                    ${isInCart ? '<span style="font-size:19px;font-weight:800;">✓</span>' : '<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>'}
+            <div style="display: flex; align-items: center; justify-content: space-between; width: 100%; margin-top: 4px;">
+                <div class="app-price-tag" id="gridPrice_${app.key}" style="margin-top: 0;">${priceHtml}</div>
+                <button type="button" class="app-cart-btn ${isInCart ? 'in-cart' : ''}" id="gridBtn_${app.key}" onclick="toggleCart('${app.key}', this)">
+                    ${isInCart 
+                        ? '<span style="font-size: 16px; font-weight: 800;">✓</span>' 
+                        : '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>'}
                 </button>
             </div>
-        </article>`;
+        </div>`;
     });
     container.innerHTML = html;
-    const heroCount = document.getElementById("catalogHeroCount");
-    if (heroCount) heroCount.textContent = appsData.filter(a => isAppVisible(a.key)).length + " APPS";
     filterApps();
 }
 
@@ -3023,6 +3073,7 @@ function filterApps() {
             countEl.classList.add("bump");
         }
     }
+    updateHomeAppCount();
 }
 
 function clearAppSearch() {
