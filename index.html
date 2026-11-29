@@ -643,10 +643,10 @@ body { background:#080b13; }
 
 #welcomeApp { overflow:visible !important; max-height:none !important; min-height:calc(100dvh - 110px); gap:clamp(12px,2.2dvh,22px) !important; margin-bottom:0 !important; padding-bottom:max(18px,env(safe-area-inset-bottom)); }
 .home-glass-panel {
-  width:100%; min-height:clamp(330px,49dvh,440px); flex:0 0 auto;
+  width:100%; min-height:clamp(285px,40dvh,360px); flex:0 0 auto;
   position:relative; overflow:hidden; display:flex; flex-direction:column;
-  padding:clamp(25px,5.5vw,36px) clamp(22px,5.2vw,34px) 24px;
-  border-radius:clamp(30px,7vw,42px);
+  padding:clamp(22px,4.8vw,30px) clamp(20px,4.8vw,30px) 20px;
+  border-radius:26px;
   border:1px solid rgba(235,242,255,.28);
   background:
     radial-gradient(ellipse at 88% 5%,rgba(126,161,226,.2),transparent 38%),
@@ -661,25 +661,31 @@ body { background:#080b13; }
 }
 .home-eyebrow { position:relative; z-index:1; display:flex; align-items:center; gap:12px; color:rgba(222,231,246,.78); font-size:clamp(11px,3.2vw,14px); font-weight:800; letter-spacing:.28em; }
 .home-eyebrow-dot { width:13px; height:13px; border-radius:50%; background:#9bd2ff; box-shadow:0 0 18px rgba(125,190,255,.5); flex-shrink:0; }
-.home-display-title { position:relative; z-index:1; margin:clamp(38px,7dvh,64px) 0 0; color:#fff; font-size:clamp(37px,10.2vw,53px); font-weight:780; letter-spacing:-.075em; line-height:1.04; }
+.home-display-title { position:relative; z-index:1; margin:clamp(28px,5dvh,42px) 0 0; color:#fff; font-size:clamp(37px,10.2vw,53px); font-weight:780; letter-spacing:-.075em; line-height:1.04; }
 .home-display-title span { color:rgba(184,195,216,.72); }
-.home-display-copy { position:relative; z-index:1; max-width:340px; margin:clamp(22px,4dvh,34px) 0 0; color:rgba(222,230,244,.76); font-size:clamp(17px,4.7vw,22px); line-height:1.45; font-weight:450; letter-spacing:-.025em; }
-.home-panel-footer { position:relative; z-index:1; margin-top:auto; padding-top:34px; display:flex; align-items:center; justify-content:space-between; gap:10px; }
+.home-display-copy { position:relative; z-index:1; max-width:340px; margin:clamp(17px,3dvh,25px) 0 0; color:rgba(222,230,244,.76); font-size:clamp(17px,4.7vw,22px); line-height:1.45; font-weight:450; letter-spacing:-.025em; }
+.home-panel-footer { position:relative; z-index:1; margin-top:auto; padding-top:24px; display:flex; align-items:flex-end; justify-content:space-between; gap:10px; }
 .home-panel-caption { display:flex; align-items:center; gap:12px; color:rgba(190,203,225,.72); font-size:clamp(10px,2.9vw,13px); font-weight:800; letter-spacing:.2em; white-space:nowrap; }
 .home-sparkle { color:#a9d8ff; font-size:24px; line-height:1; }
-.home-panel-count { color:#fff; font-size:clamp(12px,3.4vw,16px); font-weight:850; letter-spacing:.13em; white-space:nowrap; }
+.home-panel-metrics { display:flex; flex-direction:column; align-items:flex-end; gap:5px; text-align:right; flex-shrink:0; }
+.home-panel-count { color:#fff; font-size:clamp(11px,3vw,14px); font-weight:850; letter-spacing:.1em; white-space:nowrap; }
 .home-panel-count strong { font-variant-numeric:tabular-nums; }
+.home-panel-price { display:flex; align-items:baseline; gap:6px; color:rgba(218,229,246,.72); font-size:10px; font-weight:750; letter-spacing:.12em; white-space:nowrap; }
+.home-panel-price strong { color:#fff; font-size:clamp(13px,3.5vw,16px); letter-spacing:0; font-variant-numeric:tabular-nums; }
+.search-icon { z-index:2; pointer-events:none; display:flex; align-items:center; justify-content:center; width:20px; height:20px; }
+.search-icon .sf-icon { width:18px; height:18px; display:block; stroke-width:2.2; }
+.app-search { padding-left:42px !important; }
 #welcomeApp .icon-ticker { margin-top:0; }
 #welcomeApp .welcome-cta { min-height:54px !important; border-radius:19px !important; font-size:16px !important; }
 #welcomeApp .wl-bar { margin-top:auto; }
 @media (max-width:360px) {
-  .home-glass-panel { min-height:340px; padding:24px 20px 22px; }
+  .home-glass-panel { min-height:290px; padding:22px 18px 20px; border-radius:23px; }
   .home-display-title { font-size:36px; }
   .home-panel-caption { letter-spacing:.13em; gap:7px; }
 }
 @media (max-height:700px) {
   .home-glass-panel { min-height:300px; }
-  .home-display-title { margin-top:28px; }
+  .home-display-title { margin-top:24px; }
   .home-display-copy { margin-top:18px; font-size:17px; }
   .home-panel-footer { padding-top:24px; }
 }
@@ -772,7 +778,10 @@ body { background:#080b13; }
         <p class="home-display-copy">Выберите нужное — мы подготовим установку для вашего iPhone.</p>
         <div class="home-panel-footer">
             <div class="home-panel-caption"><span class="home-sparkle">✦</span> КАТАЛОГ ПРИЛОЖЕНИЙ</div>
-            <div class="home-panel-count"><strong id="homeAppCount">0</strong><span> APPS</span></div>
+            <div class="home-panel-metrics">
+                <div class="home-panel-count"><strong id="homeAppCount">0</strong><span> ПРИЛОЖЕНИЙ</span></div>
+                <div class="home-panel-price"><span>ЦЕНА ОТ</span><strong id="homeAppPrice">290 ₽</strong></div>
+            </div>
         </div>
     </section>
     <div class="icon-ticker" aria-hidden="true">
@@ -1709,9 +1718,14 @@ function startTokenCountdown(expiresAtTimestamp) {
 }
 
 function updateHomeAppCount() {
-    const count = Array.isArray(appsData) ? appsData.filter(app => isAppVisible(app.key)).length : 0;
-    const el = document.getElementById("homeAppCount");
-    if (el) el.textContent = String(count);
+    const visibleApps = Array.isArray(appsData) ? appsData.filter(app => isAppVisible(app.key)) : [];
+    const countEl = document.getElementById("homeAppCount");
+    const priceEl = document.getElementById("homeAppPrice");
+    if (countEl) countEl.textContent = String(visibleApps.length);
+    if (priceEl) {
+        const prices = visibleApps.map(app => getAppPrice(app.key)).filter(price => Number.isFinite(price) && price > 0);
+        priceEl.textContent = prices.length ? `${Math.min(...prices)} ₽` : "—";
+    }
 }
 
 function generateAppsGrid() {
