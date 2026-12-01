@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#07050f">
+<title>Каталог приложений</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#07050f; --txt:#f2eeff; --dim:#a79fc4; --faint:#6f6890;
+  --line:rgba(255,255,255,.10); --glass:rgba(255,255,255,.055);
+  --a:#a855f7; --b:#6366f1; --c:#22d3ee; --ok:#34d399; --err:#fb7185;
+  --grad:linear-gradient(135deg,#a855f7,#6366f1 60%,#38bdf8);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--txt);
+  font-family:Manrope,-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+body{min-height:100dvh;display:flex;justify-content:center;align-items:center;
+  padding:max(24px,env(safe-area-inset-top)) 18px max(24px,env(safe-area-inset-bottom));overflow-x:hidden}
+
+/* ---------- фон ---------- */
+.aurora{position:fixed;inset:0;z-index:-1;overflow:hidden}
+.aurora i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;will-change:transform;animation:drift 22s ease-in-out infinite alternate}
+.aurora i:nth-child(1){width:60vmax;height:60vmax;left:-20vmax;top:-22vmax;background:#6d28d9}
+.aurora i:nth-child(2){width:50vmax;height:50vmax;right:-18vmax;top:25vh;background:#1d4ed8;animation-duration:28s}
+.aurora i:nth-child(3){width:45vmax;height:45vmax;left:10vw;bottom:-25vmax;background:#0e7490;animation-duration:25s}
+@keyframes drift{to{transform:translate3d(8vmax,6vmax,0) scale(1.15)}}
+.grain{position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.07;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ---------- стекло ---------- */
+.glass{position:relative;background:linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.035));
+  border:1px solid var(--line);border-radius:28px;backdrop-filter:blur(28px) saturate(150%);-webkit-backdrop-filter:blur(28px) saturate(150%);
+  box-shadow:0 30px 80px -20px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,255,255,.14)}
+.screen{width:100%;max-width:440px;display:none}
+.screen.on{display:block;animation:in .55s cubic-bezier(.2,.8,.2,1)}
+@keyframes in{from{opacity:0;transform:translateY(18px) scale(.98)}}
+
+h1,h2{margin:0;letter-spacing:-.02em;line-height:1.12}
+.g{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+p{margin:0}
+
+/* ---------- вход ---------- */
+#login{padding:34px 26px 26px;text-align:center}
+.logo{width:68px;height:68px;margin:0 auto 20px;border-radius:22px;background:var(--grad);display:grid;place-items:center;
+  box-shadow:0 14px 40px -8px rgba(124,92,255,.7),inset 0 1px 0 rgba(255,255,255,.4)}
+.logo svg{width:34px;height:34px}
+#login h1{font-size:28px;font-weight:800}
+#login .sub{color:var(--dim);font-size:15px;margin:10px 0 24px;line-height:1.45}
+.field{display:flex;align-items:center;gap:10px;height:56px;padding:0 18px;border-radius:18px;background:rgba(0,0,0,.28);
+  border:1px solid var(--line);transition:border-color .2s,box-shadow .2s}
+.field:focus-within{border-color:rgba(168,85,247,.7);box-shadow:0 0 0 4px rgba(168,85,247,.18)}
+.field input{flex:1;min-width:0;background:none;border:0;outline:0;color:var(--txt);font:inherit;font-size:16px}
+.field input::placeholder{color:var(--faint)}
+.eye{background:none;border:0;color:var(--dim);padding:6px;margin-right:-6px;cursor:pointer;display:grid}
+.eye svg{width:20px;height:20px}
+.err{height:20px;margin:8px 0 0;font-size:13px;color:var(--err);opacity:0;transition:opacity .2s}
+.err.show{opacity:1}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;height:56px;border:0;border-radius:18px;
+  font:inherit;font-weight:700;font-size:17px;color:#fff;cursor:pointer;text-decoration:none;position:relative;overflow:hidden;
+  background:var(--grad);box-shadow:0 12px 30px -10px rgba(124,92,255,.8),inset 0 1px 0 rgba(255,255,255,.35);
+  transition:transform .15s,filter .2s,opacity .2s}
+.btn:active{transform:scale(.975)}
+.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.28) 50%,transparent 65%);
+  transform:translateX(-120%);animation:shine 4.5s ease-in-out infinite}
+@keyframes shine{50%,100%{transform:translateX(120%)}}
+.btn[disabled]{opacity:.45;filter:saturate(.5);cursor:not-allowed}
+.btn[disabled]::after{display:none}
+.btn.ghost{background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.28);color:#7dd3fc;box-shadow:none;height:52px;font-size:16px;margin-top:12px}
+.btn.ghost::after{display:none}
+.btn svg{width:22px;height:22px;flex:none}
+.shake{animation:shake .4s}
+@keyframes shake{20%{transform:translateX(-8px)}40%{transform:translateX(8px)}60%{transform:translateX(-5px)}80%{transform:translateX(5px)}}
+
+/* ---------- каталог ---------- */
+#main{max-width:460px}
+.top{display:flex;align-items:center;justify-content:space-between;margin:0 4px 18px}
+.top h2{font-size:30px;font-weight:800}
+.out{background:var(--glass);border:1px solid var(--line);color:var(--dim);border-radius:14px;padding:9px 14px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.how{padding:22px 22px 8px;margin-bottom:14px}
+.how h3{margin:0 0 14px;font-size:17px;font-weight:700}
+.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{counter-increment:s;position:relative;padding:0 0 16px 42px;color:var(--dim);font-size:15px;line-height:1.45;transition:color .3s}
+.steps li::before{content:counter(s);position:absolute;left:0;top:-1px;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;
+  font-size:13px;font-weight:700;color:var(--dim);border:1px solid var(--line);background:rgba(255,255,255,.05);transition:.3s}
+.steps li:not(:last-child)::after{content:"";position:absolute;left:13.5px;top:30px;bottom:2px;width:1px;background:var(--line)}
+.steps li.done{color:var(--txt)}
+.steps li.done::before{content:"✓";background:var(--grad);border-color:transparent;color:#fff}
+.steps b{color:var(--txt);font-weight:600}
+
+.pick{padding:20px}
+.pick .row{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.pick .row span:first-child{font-weight:700;font-size:16px}
+.status{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#6ee7b7;padding:6px 12px;border-radius:99px;
+  background:rgba(52,211,153,.10);border:1px solid rgba(52,211,153,.25)}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 0 rgba(52,211,153,.6);animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 7px transparent}}
+.select{width:100%;height:64px;display:flex;align-items:center;gap:14px;padding:0 14px;margin-bottom:12px;text-align:left;cursor:pointer;
+  border-radius:20px;background:rgba(0,0,0,.28);border:1px solid var(--line);color:var(--faint);font:inherit;font-size:15px;transition:border-color .2s}
+.select:hover{border-color:rgba(168,85,247,.5)}
+.select .t{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.select.has{color:var(--txt);font-weight:600;font-size:16px}
+.chev{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:rgba(168,85,247,.16);color:#c4b5fd;flex:none}
+.chev svg{width:16px;height:16px}
+.ico{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:800;font-size:17px;color:#fff;
+  background-size:cover;background-position:center;box-shadow:inset 0 0 0 1px rgba(255,255,255,.18)}
+.select .ico{display:none}.select.has .ico{display:grid}
+
+/* ---------- выбор приложения (шторка) ---------- */
+.veil{position:fixed;inset:0;z-index:20;display:none;align-items:flex-end;justify-content:center;background:rgba(3,2,10,.62);
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.veil.on{display:flex;animation:fade .25s}
+@keyframes fade{from{opacity:0}}
+.sheet{width:100%;max-width:520px;max-height:82dvh;display:flex;flex-direction:column;padding:10px 18px max(18px,env(safe-area-inset-bottom));
+  border-radius:30px 30px 0 0;background:linear-gradient(180deg,#1b1530,#100c1e);animation:up .4s cubic-bezier(.2,.85,.25,1)}
+@keyframes up{from{transform:translateY(100%)}}
+@media(min-width:600px){.veil{align-items:center}.sheet{border-radius:30px;max-height:76dvh}}
+.grab{width:42px;height:5px;border-radius:9px;background:rgba(255,255,255,.2);margin:0 auto 12px}
+.sheet-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:14px}
+.sheet-h h3{margin:0;font-size:20px;font-weight:800}
+.x{width:38px;height:38px;border-radius:50%;border:1px solid var(--line);background:var(--glass);color:var(--dim);font-size:20px;cursor:pointer;line-height:1}
+.sheet .field{height:50px;margin-bottom:12px}
+.sheet .field svg{width:18px;height:18px;color:var(--faint);flex:none}
+.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:12px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{flex:none;padding:8px 14px;border-radius:99px;border:1px solid var(--line);background:var(--glass);color:var(--dim);font:inherit;font-size:13px;font-weight:600;cursor:pointer}
+.cat.on{background:var(--grad);color:#fff;border-color:transparent}
+.list{overflow-y:auto;display:flex;flex-direction:column;gap:8px;padding-bottom:4px;overscroll-behavior:contain}
+.item{display:flex;align-items:center;gap:14px;width:100%;padding:11px 14px;border-radius:18px;border:1px solid var(--line);background:rgba(255,255,255,.04);
+  color:var(--txt);font:inherit;text-align:left;cursor:pointer;transition:background .15s,border-color .15s,transform .12s}
+.item:hover{background:rgba(168,85,247,.12);border-color:rgba(168,85,247,.4)}
+.item:active{transform:scale(.985)}
+.item.sel{border-color:rgba(168,85,247,.8);background:rgba(168,85,247,.16)}
+.item .n{flex:1;min-width:0}
+.item .n b{display:block;font-weight:600;font-size:16px}
+.item .n small{color:var(--faint);font-size:12.5px}
+.empty{text-align:center;color:var(--dim);padding:30px 10px;font-size:15px}
+
+.toast{position:fixed;left:50%;bottom:max(26px,env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;pointer-events:none;z-index:40;
+  padding:12px 18px;border-radius:16px;background:#1d1733;border:1px solid var(--line);font-size:14px;font-weight:600;transition:.35s cubic-bezier(.2,.8,.2,1)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="aurora"><i></i><i></i><i></i></div><div class="grain"></div>
+
+<!-- ============ ВХОД ============ -->
+<section class="screen glass" id="login">
+  <div class="logo"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 17v1a3 3 0 003 3h10a3 3 0 003-3v-1"/></svg></div>
+  <h1>Добро пожаловать<span class="g">!</span></h1>
+  <p class="sub">Введите пароль для доступа<br>к каталогу приложений</p>
+  <form id="loginForm" autocomplete="off">
+    <label class="field" id="pwField">
+      <input id="pw" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="5" placeholder="Введите пароль" autocomplete="current-password" autocapitalize="off" spellcheck="false">
+      <button type="button" class="eye" id="eye" aria-label="Показать пароль">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+      </button>
+    </label>
+    <div class="err" id="err">Неверный пароль. Проверьте и попробуйте ещё раз.</div>
+    <button class="btn" type="submit" style="margin-top:6px">Войти</button>
+  </form>
+  <a class="btn ghost" id="supportLogin" target="_blank" rel="noopener">
+    <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="11" fill="#29a9eb"/><path d="M5.5 11.8l11-4.3c.5-.2 1 .1.8.9l-1.9 8.8c-.1.6-.5.8-1 .5l-2.8-2-1.4 1.3c-.2.2-.3.3-.6.3l.2-2.9 5.2-4.7c.2-.2 0-.3-.3-.1l-6.4 4-2.8-.9c-.6-.2-.6-.6.1-.9z" fill="#fff"/></svg>
+    Поддержка в Telegram
+  </a>
+</section>
+
+<!-- ============ КАТАЛОГ ============ -->
+<section class="screen" id="main">
+  <div class="top">
+    <h2>Установка <span class="g">приложений</span></h2>
+    <button class="out" id="logout">Выйти</button>
+  </div>
+
+  <div class="glass how">
+    <h3>📌 Инструкция по установке</h3>
+    <ol class="steps" id="steps">
+      <li id="s1">Выберите нужное приложение из списка ниже.</li>
+      <li id="s2">Нажмите <b>«Установить»</b>, подтвердите установку и дождитесь начала загрузки.</li>
+      <li id="s3">После установки обязательно свяжитесь с поддержкой для окончательной настройки.</li>
+    </ol>
+  </div>
+
+  <div class="glass pick">
+    <div class="row"><span>Выберите приложение</span><span class="status" id="status"></span></div>
+    <button class="select" id="open">
+      <span class="ico" id="selIco"></span>
+      <span class="t" id="selTxt">Нажмите для выбора приложения</span>
+      <span class="chev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+    </button>
+    <button class="btn" id="install" disabled>Установить</button>
+    <a class="btn ghost" id="supportMain" target="_blank" rel="noopener">Написать в поддержку</a>
+  </div>
+</section>
+
+<!-- ============ ШТОРКА ВЫБОРА ============ -->
+<div class="veil" id="veil">
+  <div class="sheet glass" role="dialog" aria-label="Выбор приложения">
+    <div class="grab"></div>
+    <div class="sheet-h"><h3>Выбор приложения</h3><button class="x" id="close" aria-label="Закрыть">×</button></div>
+    <label class="field">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Поиск по названию..." autocomplete="off">
+    </label>
+    <div class="cats" id="cats"></div>
+    <div class="list" id="list"></div>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* =====================================================================
+   ⚙️  НАСТРОЙКИ — всё, что нужно менять, находится в этом блоке
+   ===================================================================== */
+
+// 1) ПАРОЛИ ДЛЯ ВХОДА. Добавляйте сколько угодно, через запятую.
+//    Регистр важен. (Это не защита уровня сервера — пароли видны в коде страницы.)
+const PASSWORDS = [
+  "48271",
+  "90536",
+  "31764"
+];
+
+// 2) Ссылка на поддержку
+const SUPPORT_URL = "https://t.me/Conor0888";
+
+// 3) ПРИЛОЖЕНИЯ КАТАЛОГА.
+//    Чтобы добавить приложение — скопируйте любой блок { ... }, вставьте
+//    после него через запятую и поменяйте поля.
+//
+//    name      — название, как увидит пользователь
+//    category  — категория (появится как фильтр автоматически)
+//    desc      — короткая подпись под названием (можно "")
+//    icon      — ссылка на картинку-иконку (можно "" — тогда будет цветная буква)
+//    manifest  — ссылка на .plist-манифест для установки (https://...)
+//                Можно вместо этого указать url — обычная ссылка, откроется как есть.
+//    available — true / false. false — приложение скрыто и не считается в счётчике.
+const APPS = [
+
+  /* ───── ШАБЛОН 1 ───── */
+  {
+    name: "Название приложения 1",
+    category: "Соцсети",
+    desc: "Короткое описание",
+    icon: "",                                   // https://example.com/icon1.png
+    manifest: "https://example.com/app1.plist", // ссылка на манифест
+    available: true
+  },
+
+  /* ───── ШАБЛОН 2 ───── */
+  {
+    name: "Название приложения 2",
+    category: "Банки",
+    desc: "Короткое описание",
+    icon: "",
+    manifest: "https://example.com/app2.plist",
+    available: true
+  },
+
+  /* ───── ШАБЛОН 3 ───── */
+  {
+    name: "Название приложения 3",
+    category: "Видео",
+    desc: "Короткое описание",
+    icon: "",
+    manifest: "https://example.com/app3.plist",
+    available: true
+  }
+
+  // ← новые приложения вставлять сюда (не забудьте запятую после предыдущего блока)
+];
+
+/* =====================================================================
+   Дальше — логика. Обычно её трогать не нужно.
+   ===================================================================== */
+const $ = s => document.querySelector(s);
+const KEY = "catalog_auth";
+let current = null, cat = "Все";
+const apps = APPS.filter(a => a.available !== false);
+
+/* ---------- экраны ---------- */
+const show = id => { document.querySelectorAll(".screen").forEach(s => s.classList.toggle("on", s.id === id)); };
+$("#supportLogin").href = $("#supportMain").href = SUPPORT_URL;
+
+/* ---------- вход ---------- */
+const authed = () => { try { return PASSWORDS.includes(sessionStorage.getItem(KEY)); } catch { return false; } };
+$("#loginForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const v = $("#pw").value.trim();
+  if (PASSWORDS.includes(v)) {
+    try { sessionStorage.setItem(KEY, v); } catch {}
+    $("#err").classList.remove("show"); enter();
+  } else {
+    $("#err").classList.add("show");
+    const f = $("#pwField"); f.classList.remove("shake"); void f.offsetWidth; f.classList.add("shake");
+    if (navigator.vibrate) navigator.vibrate(120);
+  }
+});
+$("#pw").addEventListener("input", () => $("#err").classList.remove("show"));
+$("#eye").onclick = () => { const p = $("#pw"); p.type = p.type === "password" ? "text" : "password"; };
+$("#logout").onclick = () => { try { sessionStorage.removeItem(KEY); } catch {} current = null; renderSel(); $("#pw").value = ""; show("login"); };
+
+function enter() {
+  $("#status").textContent = `Доступно ${apps.length} из ${APPS.length}`;
+  renderSel(); show("main");
+}
+
+/* ---------- цвет-плейсхолдер иконки по названию ---------- */
+function paint(el, a) {
+  if (a.icon) { el.style.backgroundImage = `url("${a.icon}")`; el.textContent = ""; return; }
+  let h = 0; for (const c of a.name) h = (h * 31 + c.charCodeAt(0)) % 360;
+  el.style.backgroundImage = `linear-gradient(135deg,hsl(${h} 75% 58%),hsl(${(h + 50) % 360} 70% 42%))`;
+  el.textContent = a.name.trim()[0].toUpperCase();
+}
+
+/* ---------- шторка ---------- */
+function renderCats() {
+  const names = ["Все", ...new Set(apps.map(a => a.category).filter(Boolean))];
+  $("#cats").innerHTML = "";
+  if (names.length < 3) return;
+  names.forEach(n => {
+    const b = document.createElement("button");
+    b.className = "cat" + (n === cat ? " on" : ""); b.textContent = n;
+    b.onclick = () => { cat = n; renderCats(); renderList(); };
+    $("#cats").append(b);
+  });
+}
+function renderList() {
+  const q = $("#q").value.trim().toLowerCase(), box = $("#list"); box.innerHTML = "";
+  const res = apps.filter(a => (cat === "Все" || a.category === cat) && (a.name + " " + (a.desc || "")).toLowerCase().includes(q));
+  if (!res.length) { box.innerHTML = '<div class="empty">Ничего не найдено.<br>Попробуйте другое название.</div>'; return; }
+  res.forEach(a => {
+    const b = document.createElement("button");
+    b.className = "item" + (a === current ? " sel" : "");
+    b.innerHTML = '<span class="ico"></span><span class="n"><b></b><small></small></span>';
+    paint(b.querySelector(".ico"), a);
+    b.querySelector("b").textContent = a.name;
+    b.querySelector("small").textContent = a.desc || a.category || "";
+    b.onclick = () => { current = a; closeSheet(); renderSel(); };
+    box.append(b);
+  });
+}
+const openSheet = () => { $("#veil").classList.add("on"); $("#q").value = ""; renderCats(); renderList(); setTimeout(() => $("#q").focus({ preventScroll: true }), 350); };
+const closeSheet = () => $("#veil").classList.remove("on");
+$("#open").onclick = openSheet; $("#close").onclick = closeSheet;
+$("#veil").addEventListener("click", e => { if (e.target.id === "veil") closeSheet(); });
+$("#q").addEventListener("input", renderList);
+document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
+
+/* ---------- выбранное приложение ---------- */
+function renderSel() {
+  const s = $("#open");
+  s.classList.toggle("has", !!current);
+  $("#selTxt").textContent = current ? current.name : "Нажмите для выбора приложения";
+  if (current) paint($("#selIco"), current);
+  $("#install").disabled = !current;
+  $("#s1").classList.toggle("done", !!current);
+}
+
+/* ---------- установка ---------- */
+$("#install").onclick = () => {
+  if (!current) return;
+  const url = current.manifest
+    ? "itms-services://?action=download-manifest&url=" + encodeURIComponent(current.manifest)
+    : current.url;
+  if (!url) return toast("Для этого приложения не указана ссылка");
+  $("#s2").classList.add("done");
+  toast("Подтвердите установку в появившемся окне");
+  setTimeout(() => { location.href = url; $("#s3").classList.add("done"); }, 500);
+};
+
+let tt; function toast(t) { const e = $("#toast"); e.textContent = t; e.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => e.classList.remove("on"), 2600); }
+
+/* ---------- старт ---------- */
+authed() ? enter() : show("login");
+</script>
+</body>
+</html>
